@@ -1,0 +1,36 @@
+table 'Dim Severity'
+	lineageTag: e6c6cfc9-f5fe-4b59-8f04-1c803fcbe3a8
+
+	column Severity
+		dataType: int64
+		formatString: 0
+		lineageTag: 8cb92eca-a29c-45e0-8b8b-78d4bec3de22
+		summarizeBy: none
+		sourceColumn: Severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Severity Label'
+		dataType: string
+		lineageTag: 33b26869-f163-4ee1-9927-7f4e87e4676b
+		summarizeBy: none
+		sourceColumn: Severity Label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Severity' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\PC\Desktop\Final Project\US_Accidents_March23.parquet")),
+				    #"Removed Other Columns" = Table.SelectColumns(Source, {"Severity"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Sorted Rows" = Table.Sort(#"Removed Duplicates", {{"Severity", Order.Ascending}}),
+				    #"Added Severity Label" = Table.AddColumn(#"Sorted Rows", "Severity Label", each if [Severity] = 1 then "Low" else if [Severity] = 2 then "Moderate" else if [Severity] = 3 then "High" else if [Severity] = 4 then "Severe" else null, type text)
+				in
+				    #"Added Severity Label"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

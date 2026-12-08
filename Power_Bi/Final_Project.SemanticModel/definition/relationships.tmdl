@@ -1,0 +1,28 @@
+relationship a29beb5a-c283-92d3-e3ff-1a2d1f366824
+	fromColumn: 'Fact Accidents'.'Location Key'
+	toColumn: 'Dim Location'.'Location Key'
+
+relationship 01bc9fde-aef7-e106-aa28-ae382ce9c7d6
+	fromColumn: 'Fact Accidents'.'Light Key'
+	toColumn: 'Dim Light'.'Light Key'
+
+relationship 537c1f35-0434-d11a-5573-ce8a67464243
+	fromColumn: 'Fact Accidents'.'Road Key'
+	toColumn: 'Dim Road Features'.'Road Key'
+
+relationship 5b2b2b14-a5cb-8a73-8f1a-de702bd5f767
+	fromColumn: 'Fact Accidents'.Severity
+	toColumn: 'Dim Severity'.Severity
+
+relationship 015b18f4-2383-1fb5-36d9-cf2ff88ce6c6
+	fromColumn: 'Fact Accidents'.'Start Date'
+	toColumn: 'Dim Date'.Date
+
+relationship 9ea77128-dc5b-d9c8-b2b7-3f9c201cf3e3
+	fromColumn: 'Fact Accidents'.Weather_Condition
+	toColumn: 'Dim Weather'.Weather_Condition
+
+relationship c3e4c91d-2b46-9dcf-6ca5-76855744ebfa
+	fromColumn: 'Fact Accidents'.Wind_Direction
+	toColumn: 'Dim Wind Direction'.Wind_Direction
+

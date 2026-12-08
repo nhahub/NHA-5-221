@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Fact Accidents","Dim Location","Dim Weather","Dim Wind Direction","Dim Light","Dim Severity","Dim Date","Row Limit","Dim Road Features"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","TMDLView_Desktop","DevMode"]
+
+ref table 'Fact Accidents'
+ref table 'Dim Location'
+ref table 'Dim Weather'
+ref table 'Dim Wind Direction'
+ref table 'Dim Light'
+ref table 'Dim Severity'
+ref table 'Dim Date'
+ref table 'Dim Road Features'
+ref table 'Metric Selector'
+ref table 'Key Measures'
+ref table Conditions
+
+ref cultureInfo en-US
+

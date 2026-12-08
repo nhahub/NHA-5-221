@@ -1,0 +1,128 @@
+table 'Dim Date'
+	lineageTag: b77ca113-c6bc-48ea-891f-19331b46a14f
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: dddf6169-865e-4a36-9638-d675041616b4
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4986825a-0c58-4a69-a5d5-bf066e2c65e5
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: 1358b89f-58e5-4168-8067-6871ada9ce12
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f28cf31-7745-4db4-8e85-062746630d3b
+		summarizeBy: none
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: d3512c3a-2a34-4763-af9d-971488e4d2c2
+		summarizeBy: none
+		sourceColumn: Month Name
+		sortByColumn: 'Month Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 768aba5d-a117-4e52-a0fa-d704f86b56cf
+		summarizeBy: none
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 33b51d0d-382d-496a-bb5c-c0eb61b2784f
+		summarizeBy: none
+		sourceColumn: Weekday Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday Name'
+		dataType: string
+		lineageTag: 1d08d60c-b182-4f86-8879-11a199c23aa6
+		summarizeBy: none
+		sourceColumn: Weekday Name
+		sortByColumn: 'Weekday Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Type' = IF('Dim Date'[Weekday Number] >= 6, "Weekend", "Weekday")
+		lineageTag: e6a35567-e21a-4e6c-a8a9-183464defbc4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Year Hierarchy'
+		lineageTag: 942fb916-c86b-485d-94c1-509ca2f4021a
+
+		level Year
+			lineageTag: bfd5e059-3815-4219-8312-0abda518c827
+			column: Year
+
+		level Quarter
+			lineageTag: bcc63b08-e8ff-4f46-bcff-625599ac8928
+			column: Quarter
+
+		level 'Month Name'
+			lineageTag: 993be53c-293a-42af-9cc9-e21848746f90
+			column: 'Month Name'
+
+		level Day
+			lineageTag: b2fe5f3d-96d6-4e76-8d94-de7f95f290bb
+			column: Day
+
+	partition 'Dim Date' = m
+		mode: import
+		source =
+				let
+				    Source = List.Dates(#date(2016, 1, 1), Duration.Days(#date(2023, 3, 31) - #date(2016, 1, 1)) + 1, #duration(1, 0, 0, 0)),
+				    #"Converted to Table" = Table.FromList(Source, Splitter.SplitByNothing(), {"Date"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Converted to Table", {{"Date", type date}}),
+				    #"Added Year" = Table.AddColumn(#"Changed Type", "Year", each Date.Year([Date]), Int64.Type),
+				    #"Added Quarter" = Table.AddColumn(#"Added Year", "Quarter", each "Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    #"Added Month Number" = Table.AddColumn(#"Added Quarter", "Month Number", each Date.Month([Date]), Int64.Type),
+				    #"Added Month Name" = Table.AddColumn(#"Added Month Number", "Month Name", each Date.MonthName([Date], "en-US"), type text),
+				    #"Added Day" = Table.AddColumn(#"Added Month Name", "Day", each Date.Day([Date]), Int64.Type),
+				    #"Added Weekday Number" = Table.AddColumn(#"Added Day", "Weekday Number", each Date.DayOfWeek([Date], Day.Monday) + 1, Int64.Type),
+				    #"Added Weekday Name" = Table.AddColumn(#"Added Weekday Number", "Weekday Name", each Date.DayOfWeekName([Date], "en-US"), type text)
+				in
+				    #"Added Weekday Name"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

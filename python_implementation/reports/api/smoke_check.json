@@ -1,0 +1,52 @@
+[
+  {
+    "request": "GET /health",
+    "status_code": 200,
+    "passed": true
+  },
+  {
+    "request": "GET /model/info",
+    "status_code": 200,
+    "passed": true
+  },
+  {
+    "request": "GET /predict/options",
+    "status_code": 200,
+    "passed": true
+  },
+  {
+    "request": "GET /analytics/overview",
+    "status_code": 200,
+    "passed": true
+  },
+  {
+    "request": "GET /analytics/counts?group_by=year",
+    "status_code": 200,
+    "passed": true
+  },
+  {
+    "request": "GET /analytics/counts?group_by=state&limit=5",
+    "status_code": 200,
+    "passed": true
+  },
+  {
+    "request": "GET /analytics/counts?group_by=hour&year=2022&state=CA",
+    "status_code": 200,
+    "passed": true
+  },
+  {
+    "request": "GET /analytics/geography?year=2022",
+    "status_code": 200,
+    "passed": true
+  },
+  {
+    "request": "POST /predict",
+    "status_code": 200,
+    "passed": true
+  },
+  {
+    "request": "POST /predict with unknown field",
+    "status_code": 422,
+    "passed": true
+  }
+]

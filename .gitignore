@@ -1,0 +1,52 @@
+# ---------- Secrets (keep only the .example files) ----------
+.env
+.env.*
+!.env*.example
+
+# ---------- Python ----------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+build/
+dist/
+
+# ---------- Data (keep the folders via .gitkeep, ignore contents) ----------
+**/data/raw/*
+**/data/interim/*
+**/data/processed/*
+!**/data/raw/.gitkeep
+!**/data/interim/.gitkeep
+!**/data/processed/.gitkeep
+*.parquet
+*.duckdb
+*.duckdb.wal
+duckdb_tmp/
+
+# ---------- Trained models ----------
+*.joblib
+*.pkl
+
+# ---------- Generated reports (delete these lines if you want them in Git) ----------
+**/reports/**/*.csv
+**/reports/**/*.png
+
+# ---------- Frontend ----------
+node_modules/
+**/website/frontend/dist/
+*.tsbuildinfo
+
+# ---------- Logs ----------
+*.log
+
+# ---------- Misc ----------
+tree.txt
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

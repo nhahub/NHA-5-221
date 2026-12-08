@@ -1,0 +1,4541 @@
+﻿=== predict/options
+{
+    "categories":  {
+                       "state":  [
+                                     "AL",
+                                     "AR",
+                                     "AZ",
+                                     "CA",
+                                     "CO",
+                                     "CT",
+                                     "DC",
+                                     "DE",
+                                     "FL",
+                                     "GA",
+                                     "IA",
+                                     "ID",
+                                     "IL",
+                                     "IN",
+                                     "KS",
+                                     "KY",
+                                     "LA",
+                                     "MA",
+                                     "MD",
+                                     "ME",
+                                     "MI",
+                                     "MN",
+                                     "MO",
+                                     "MS",
+                                     "MT",
+                                     "NC",
+                                     "ND",
+                                     "NE",
+                                     "NH",
+                                     "NJ",
+                                     "NM",
+                                     "NV",
+                                     "NY",
+                                     "OH",
+                                     "OK",
+                                     "OR",
+                                     "PA",
+                                     "RI",
+                                     "SC",
+                                     "SD",
+                                     "TN",
+                                     "TX",
+                                     "UT",
+                                     "VA",
+                                     "VT",
+                                     "WA",
+                                     "WI",
+                                     "WV",
+                                     "WY"
+                                 ],
+                       "timezone":  [
+                                        "US/Central",
+                                        "US/Eastern",
+                                        "US/Mountain",
+                                        "US/Pacific"
+                                    ],
+                       "wind_direction":  [
+                                              "Calm",
+                                              "East",
+                                              "North",
+                                              "Northeast",
+                                              "Northwest",
+                                              "South",
+                                              "Southeast",
+                                              "Southwest",
+                                              "Unavailable",
+                                              "Variable",
+                                              "West"
+                                          ],
+                       "weather":  [
+                                       "Clear",
+                                       "Cloudy",
+                                       "Fog and haze",
+                                       "Ice and hail",
+                                       "Rain",
+                                       "Snow",
+                                       "Thunderstorm",
+                                       "Tornado",
+                                       "Unavailable",
+                                       "Windy"
+                                   ],
+                       "sunrise_sunset":  [
+                                              "Day",
+                                              "Night"
+                                          ],
+                       "civil_twilight":  [
+                                              "Day",
+                                              "Night"
+                                          ]
+                   },
+    "numeric_ranges":  {
+                           "latitude":  {
+                                            "minimum":  24.5548,
+                                            "maximum":  49.002201
+                                        },
+                           "longitude":  {
+                                             "minimum":  -124.623833,
+                                             "maximum":  -67.113167
+                                         },
+                           "temperature_f":  {
+                                                 "minimum":  -89.0,
+                                                 "maximum":  140.0
+                                             },
+                           "wind_chill_f":  {
+                                                "minimum":  -89.0,
+                                                "maximum":  140.0
+                                            },
+                           "humidity_percent":  {
+                                                    "minimum":  1.0,
+                                                    "maximum":  100.0
+                                                },
+                           "pressure_in":  {
+                                               "minimum":  20.0,
+                                               "maximum":  33.04
+                                           },
+                           "visibility_mi":  {
+                                                 "minimum":  0.0,
+                                                 "maximum":  140.0
+                                             },
+                           "wind_speed_mph":  {
+                                                  "minimum":  0.0,
+                                                  "maximum":  245.1
+                                              },
+                           "precipitation_in":  {
+                                                    "minimum":  0.0,
+                                                    "maximum":  36.47
+                                                }
+                       },
+    "road_features":  [
+                          "Amenity",
+                          "Bump",
+                          "Crossing",
+                          "Give_Way",
+                          "Junction",
+                          "No_Exit",
+                          "Railway",
+                          "Roundabout",
+                          "Station",
+                          "Stop",
+                          "Traffic_Calming",
+                          "Traffic_Signal"
+                      ],
+    "nullable_fields":  [
+                            "timezone",
+                            "temperature_f",
+                            "wind_chill_f",
+                            "humidity_percent",
+                            "pressure_in",
+                            "visibility_mi",
+                            "wind_speed_mph",
+                            "precipitation_in",
+                            "sunrise_sunset",
+                            "civil_twilight"
+                        ]
+}
+=== model/info
+{
+    "model_version":  "boosting_unweighted_core@2026-12-04T09:12:00+00:00",
+    "target":  "Severity (1-4), reported traffic impact",
+    "features":  [
+                     "IsWeekend",
+                     "Time_Of_Day",
+                     "Hour_Sin",
+                     "Hour_Cos",
+                     "DayOfWeek_Sin",
+                     "DayOfWeek_Cos",
+                     "Month_Sin",
+                     "Month_Cos",
+                     "Start_Lat",
+                     "Start_Lng",
+                     "State",
+                     "Timezone",
+                     "Temperature(F)",
+                     "Wind_Chill(F)",
+                     "Humidity(%)",
+                     "Pressure(in)",
+                     "Visibility(mi)",
+                     "Wind_Speed(mph)",
+                     "Precipitation(in)",
+                     "Wind_Dir_Bucket",
+                     "Weather_Bucket",
+                     "Amenity",
+                     "Bump",
+                     "Crossing",
+                     "Give_Way",
+                     "Junction",
+                     "No_Exit",
+                     "Railway",
+                     "Roundabout",
+                     "Station",
+                     "Stop",
+                     "Traffic_Calming",
+                     "Traffic_Signal",
+                     "Sunrise_Sunset",
+                     "Civil_Twilight"
+                 ],
+    "selection_rule":  "highest validation macro F1 among eligible models, then highest balanced accuracy",
+    "split_metrics":  [
+                          {
+                              "split":  "test",
+                              "records":  2009085,
+                              "classes_present":  "1 2 3 4",
+                              "macro_f1":  0.2846972435,
+                              "weighted_f1":  0.8179060707,
+                              "balanced_accuracy":  0.3337618398,
+                              "accuracy":  0.7880109602
+                          },
+                          {
+                              "split":  "validation",
+                              "records":  1563753,
+                              "classes_present":  "1 2 3 4",
+                              "macro_f1":  0.3217169946,
+                              "weighted_f1":  0.8252572713,
+                              "balanced_accuracy":  0.330263467,
+                              "accuracy":  0.8163616633
+                          }
+                      ],
+    "class_metrics":  [
+                          {
+                              "split":  "test",
+                              "severity":  1,
+                              "support":  37875,
+                              "predicted":  3929,
+                              "precision":  0.0150165436,
+                              "recall":  0.0015577558,
+                              "f1":  0.0028226964
+                          },
+                          {
+                              "split":  "test",
+                              "severity":  2,
+                              "support":  1842918,
+                              "predicted":  1662933,
+                              "precision":  0.9298462416,
+                              "recall":  0.8390346179,
+                              "f1":  0.8821093652
+                          },
+                          {
+                              "split":  "test",
+                              "severity":  3,
+                              "support":  77957,
+                              "predicted":  318612,
+                              "precision":  0.1059564612,
+                              "recall":  0.433046423,
+                              "f1":  0.1702553654
+                          },
+                          {
+                              "split":  "test",
+                              "severity":  4,
+                              "support":  50335,
+                              "predicted":  23611,
+                              "precision":  0.1309135572,
+                              "recall":  0.0614085626,
+                              "f1":  0.0836015471
+                          },
+                          {
+                              "split":  "validation",
+                              "severity":  1,
+                              "support":  151,
+                              "predicted":  2471,
+                              "precision":  0.0,
+                              "recall":  0.0,
+                              "f1":  0.0
+                          },
+                          {
+                              "split":  "validation",
+                              "severity":  2,
+                              "support":  1384628,
+                              "predicted":  1332447,
+                              "precision":  0.914181202,
+                              "recall":  0.8797294291,
+                              "f1":  0.8966244951
+                          },
+                          {
+                              "split":  "validation",
+                              "severity":  3,
+                              "support":  148085,
+                              "predicted":  211442,
+                              "precision":  0.2680687848,
+                              "recall":  0.3827599014,
+                              "f1":  0.3153087251
+                          },
+                          {
+                              "split":  "validation",
+                              "severity":  4,
+                              "support":  30889,
+                              "predicted":  17393,
+                              "precision":  0.1040073593,
+                              "recall":  0.0585645375,
+                              "f1":  0.0749347583
+                          }
+                      ],
+    "limitations":  "Severity is the dataset\u0027s reported traffic-impact category. It is not injury or fatality risk, not a forecast that an accident will occur, and not safety or emergency advice."
+}
+=== analytics/overview
+{
+    "filters":  {
+
+                },
+    "records":  7728394,
+    "states":  49,
+    "cities":  20323,
+    "severity_3_4_records":  1504047,
+    "severity_3_4_share":  0.19461313695963223,
+    "first_record":  "2016-01-14 20:18:33",
+    "last_record":  "2023-03-31 23:30:00",
+    "note":  "These are counts of recorded accidents in the selected data. They are not risk or rates, and changes can reflect data collection."
+}
+=== analytics/geography?year=2022 (first 60 lines)
+{
+    "filters":  {
+                    "year":  2022
+                },
+    "cell_size_degrees":  1,
+    "cells":  [
+                  {
+                      "latitude":  25.0,
+                      "longitude":  -82.0,
+                      "records":  47
+                  },
+                  {
+                      "latitude":  25.0,
+                      "longitude":  -81.0,
+                      "records":  269
+                  },
+                  {
+                      "latitude":  25.0,
+                      "longitude":  -80.0,
+                      "records":  1631
+                  },
+                  {
+                      "latitude":  26.0,
+                      "longitude":  -99.0,
+                      "records":  2
+                  },
+                  {
+                      "latitude":  26.0,
+                      "longitude":  -98.0,
+                      "records":  39
+                  },
+                  {
+                      "latitude":  26.0,
+                      "longitude":  -97.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  26.0,
+                      "longitude":  -82.0,
+                      "records":  3308
+                  },
+                  {
+                      "latitude":  26.0,
+                      "longitude":  -81.0,
+                      "records":  519
+                  },
+                  {
+                      "latitude":  26.0,
+                      "longitude":  -80.0,
+                      "records":  101631
+                  },
+                  {
+                      "latitude":  27.0,
+                      "longitude":  -99.0,
+                      "records":  2
+                  },
+                  {
+                      "latitude":  27.0,
+                      "longitude":  -98.0,
+                      "records":  16
+                  },
+                  {
+                      "latitude":  27.0,
+                      "longitude":  -83.0,
+                      "records":  6213
+                  },
+                  {
+                      "latitude":  27.0,
+                      "longitude":  -82.0,
+                      "records":  13825
+                  },
+                  {
+                      "latitude":  27.0,
+                      "longitude":  -81.0,
+                      "records":  628
+                  },
+                  {
+                      "latitude":  27.0,
+                      "longitude":  -80.0,
+                      "records":  5501
+                  },
+                  {
+                      "latitude":  28.0,
+                      "longitude":  -100.0,
+                      "records":  21
+                  },
+                  {
+                      "latitude":  28.0,
+                      "longitude":  -99.0,
+                      "records":  46
+                  },
+                  {
+                      "latitude":  28.0,
+                      "longitude":  -98.0,
+                      "records":  10
+                  },
+                  {
+                      "latitude":  28.0,
+                      "longitude":  -97.0,
+                      "records":  35
+                  },
+                  {
+                      "latitude":  28.0,
+                      "longitude":  -83.0,
+                      "records":  16761
+                  },
+                  {
+                      "latitude":  28.0,
+                      "longitude":  -82.0,
+                      "records":  21090
+                  },
+                  {
+                      "latitude":  28.0,
+                      "longitude":  -81.0,
+                      "records":  28087
+                  },
+                  {
+                      "latitude":  28.0,
+                      "longitude":  -80.0,
+                      "records":  101
+                  },
+                  {
+                      "latitude":  29.0,
+                      "longitude":  -101.0,
+                      "records":  10
+                  },
+                  {
+                      "latitude":  29.0,
+                      "longitude":  -100.0,
+                      "records":  43
+                  },
+                  {
+                      "latitude":  29.0,
+                      "longitude":  -99.0,
+                      "records":  1552
+                  },
+                  {
+                      "latitude":  29.0,
+                      "longitude":  -98.0,
+                      "records":  1325
+                  },
+                  {
+                      "latitude":  29.0,
+                      "longitude":  -97.0,
+                      "records":  43
+                  },
+                  {
+                      "latitude":  29.0,
+                      "longitude":  -96.0,
+                      "records":  50
+                  },
+                  {
+                      "latitude":  29.0,
+                      "longitude":  -95.0,
+                      "records":  309
+                  },
+                  {
+                      "latitude":  29.0,
+                      "longitude":  -83.0,
+                      "records":  624
+                  },
+                  {
+                      "latitude":  29.0,
+                      "longitude":  -82.0,
+                      "records":  10457
+                  },
+                  {
+                      "latitude":  29.0,
+                      "longitude":  -81.0,
+                      "records":  21933
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -104.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -103.0,
+                      "records":  2
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -102.0,
+                      "records":  8
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -101.0,
+                      "records":  7
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -100.0,
+                      "records":  7
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -99.0,
+                      "records":  780
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -98.0,
+                      "records":  14312
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -97.0,
+                      "records":  233
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -96.0,
+                      "records":  8121
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -95.0,
+                      "records":  21225
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -94.0,
+                      "records":  163
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -93.0,
+                      "records":  316
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -92.0,
+                      "records":  1232
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -91.0,
+                      "records":  13841
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -90.0,
+                      "records":  11913
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -89.0,
+                      "records":  305
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -88.0,
+                      "records":  149
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -87.0,
+                      "records":  3940
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -86.0,
+                      "records":  1830
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -85.0,
+                      "records":  296
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -84.0,
+                      "records":  1851
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -83.0,
+                      "records":  2251
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -82.0,
+                      "records":  11757
+                  },
+                  {
+                      "latitude":  30.0,
+                      "longitude":  -81.0,
+                      "records":  1789
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -106.0,
+                      "records":  26
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -105.0,
+                      "records":  19
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -104.0,
+                      "records":  48
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -103.0,
+                      "records":  53
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -102.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -101.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -100.0,
+                      "records":  13
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -99.0,
+                      "records":  14
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -98.0,
+                      "records":  613
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -97.0,
+                      "records":  88
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -96.0,
+                      "records":  24
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -95.0,
+                      "records":  50
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -94.0,
+                      "records":  14
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -93.0,
+                      "records":  11
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -92.0,
+                      "records":  109
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -91.0,
+                      "records":  1723
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -90.0,
+                      "records":  58
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -89.0,
+                      "records":  456
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -88.0,
+                      "records":  2116
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -87.0,
+                      "records":  3505
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -86.0,
+                      "records":  1126
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -85.0,
+                      "records":  2012
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -84.0,
+                      "records":  666
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -83.0,
+                      "records":  453
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -82.0,
+                      "records":  936
+                  },
+                  {
+                      "latitude":  31.0,
+                      "longitude":  -81.0,
+                      "records":  226
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -113.0,
+                      "records":  80
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -112.0,
+                      "records":  4
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -111.0,
+                      "records":  10349
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -110.0,
+                      "records":  89
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -109.0,
+                      "records":  54
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -108.0,
+                      "records":  26
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -107.0,
+                      "records":  61
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -106.0,
+                      "records":  1757
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -104.0,
+                      "records":  48
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -103.0,
+                      "records":  127
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -102.0,
+                      "records":  142
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -101.0,
+                      "records":  56
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -100.0,
+                      "records":  55
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -99.0,
+                      "records":  140
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -98.0,
+                      "records":  12
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -97.0,
+                      "records":  293
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -96.0,
+                      "records":  78
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -95.0,
+                      "records":  1788
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -94.0,
+                      "records":  3638
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -93.0,
+                      "records":  2
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -92.0,
+                      "records":  14
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -91.0,
+                      "records":  140
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -90.0,
+                      "records":  1556
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -89.0,
+                      "records":  128
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -88.0,
+                      "records":  68
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -87.0,
+                      "records":  302
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -86.0,
+                      "records":  2925
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -85.0,
+                      "records":  294
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -84.0,
+                      "records":  614
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -83.0,
+                      "records":  242
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -82.0,
+                      "records":  292
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -81.0,
+                      "records":  2998
+                  },
+                  {
+                      "latitude":  32.0,
+                      "longitude":  -80.0,
+                      "records":  24
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -118.0,
+                      "records":  929
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -117.0,
+                      "records":  23486
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -115.0,
+                      "records":  119
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -114.0,
+                      "records":  110
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -113.0,
+                      "records":  718
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -112.0,
+                      "records":  14032
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -111.0,
+                      "records":  413
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -110.0,
+                      "records":  40
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -109.0,
+                      "records":  57
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -108.0,
+                      "records":  3
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -107.0,
+                      "records":  24
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -106.0,
+                      "records":  6
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -105.0,
+                      "records":  7
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -104.0,
+                      "records":  30
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -103.0,
+                      "records":  11
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -102.0,
+                      "records":  38
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -101.0,
+                      "records":  16
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -100.0,
+                      "records":  26
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -99.0,
+                      "records":  13
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -98.0,
+                      "records":  333
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -97.0,
+                      "records":  39167
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -96.0,
+                      "records":  747
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -95.0,
+                      "records":  35
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -94.0,
+                      "records":  1090
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -93.0,
+                      "records":  86
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -92.0,
+                      "records":  100
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -91.0,
+                      "records":  49
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -90.0,
+                      "records":  111
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -89.0,
+                      "records":  7
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -88.0,
+                      "records":  1838
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -87.0,
+                      "records":  3798
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -86.0,
+                      "records":  433
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -85.0,
+                      "records":  1728
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -84.0,
+                      "records":  2753
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -83.0,
+                      "records":  316
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -82.0,
+                      "records":  1730
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -81.0,
+                      "records":  4275
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -80.0,
+                      "records":  7908
+                  },
+                  {
+                      "latitude":  33.0,
+                      "longitude":  -79.0,
+                      "records":  536
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -120.0,
+                      "records":  1949
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -119.0,
+                      "records":  10240
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -118.0,
+                      "records":  131773
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -117.0,
+                      "records":  28976
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -115.0,
+                      "records":  251
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -114.0,
+                      "records":  380
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -113.0,
+                      "records":  646
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -112.0,
+                      "records":  7944
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -111.0,
+                      "records":  463
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -110.0,
+                      "records":  171
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -109.0,
+                      "records":  37
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -107.0,
+                      "records":  14
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -105.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -104.0,
+                      "records":  8
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -103.0,
+                      "records":  12
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -102.0,
+                      "records":  88
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -101.0,
+                      "records":  7
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -100.0,
+                      "records":  3
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -99.0,
+                      "records":  668
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -98.0,
+                      "records":  241
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -97.0,
+                      "records":  33
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -96.0,
+                      "records":  24
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -95.0,
+                      "records":  12
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -94.0,
+                      "records":  272
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -93.0,
+                      "records":  667
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -92.0,
+                      "records":  384
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -91.0,
+                      "records":  41
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -90.0,
+                      "records":  74
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -89.0,
+                      "records":  51
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -88.0,
+                      "records":  126
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -87.0,
+                      "records":  2921
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -86.0,
+                      "records":  854
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -85.0,
+                      "records":  3992
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -84.0,
+                      "records":  18516
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -83.0,
+                      "records":  1614
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -82.0,
+                      "records":  4539
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -81.0,
+                      "records":  17112
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -80.0,
+                      "records":  6307
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -79.0,
+                      "records":  7000
+                  },
+                  {
+                      "latitude":  34.0,
+                      "longitude":  -78.0,
+                      "records":  794
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -121.0,
+                      "records":  1782
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -120.0,
+                      "records":  2243
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -119.0,
+                      "records":  8241
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -118.0,
+                      "records":  3680
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -117.0,
+                      "records":  1016
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -115.0,
+                      "records":  287
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -114.0,
+                      "records":  554
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -113.0,
+                      "records":  214
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -112.0,
+                      "records":  1596
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -111.0,
+                      "records":  238
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -110.0,
+                      "records":  312
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -109.0,
+                      "records":  199
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -108.0,
+                      "records":  95
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -107.0,
+                      "records":  704
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -106.0,
+                      "records":  78
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -105.0,
+                      "records":  74
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -104.0,
+                      "records":  24
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -103.0,
+                      "records":  16
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -102.0,
+                      "records":  80
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -101.0,
+                      "records":  43
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -100.0,
+                      "records":  6
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -99.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -98.0,
+                      "records":  1058
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -97.0,
+                      "records":  338
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -96.0,
+                      "records":  6
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -95.0,
+                      "records":  4
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -94.0,
+                      "records":  477
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -93.0,
+                      "records":  815
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -92.0,
+                      "records":  3330
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -91.0,
+                      "records":  586
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -90.0,
+                      "records":  4434
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -89.0,
+                      "records":  76
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -88.0,
+                      "records":  222
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -87.0,
+                      "records":  2775
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -86.0,
+                      "records":  767
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -85.0,
+                      "records":  8566
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -84.0,
+                      "records":  249
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -83.0,
+                      "records":  7336
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -82.0,
+                      "records":  23778
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -81.0,
+                      "records":  30631
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -80.0,
+                      "records":  1251
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -79.0,
+                      "records":  2549
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -78.0,
+                      "records":  799
+                  },
+                  {
+                      "latitude":  35.0,
+                      "longitude":  -77.0,
+                      "records":  354
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -122.0,
+                      "records":  261
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -121.0,
+                      "records":  1980
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -120.0,
+                      "records":  2662
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -119.0,
+                      "records":  6253
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -118.0,
+                      "records":  593
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -117.0,
+                      "records":  52
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -115.0,
+                      "records":  49
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -114.0,
+                      "records":  63
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -113.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -112.0,
+                      "records":  35
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -111.0,
+                      "records":  108
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -110.0,
+                      "records":  109
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -109.0,
+                      "records":  95
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -108.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -107.0,
+                      "records":  12
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -106.0,
+                      "records":  44
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -105.0,
+                      "records":  11
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -103.0,
+                      "records":  18
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -102.0,
+                      "records":  37
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -101.0,
+                      "records":  31
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -100.0,
+                      "records":  5
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -99.0,
+                      "records":  4
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -98.0,
+                      "records":  710
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -97.0,
+                      "records":  188
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -96.0,
+                      "records":  6632
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -95.0,
+                      "records":  26
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -94.0,
+                      "records":  1301
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -93.0,
+                      "records":  95
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -92.0,
+                      "records":  141
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -91.0,
+                      "records":  306
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -90.0,
+                      "records":  216
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -89.0,
+                      "records":  151
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -88.0,
+                      "records":  204
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -87.0,
+                      "records":  20525
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -86.0,
+                      "records":  1011
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -85.0,
+                      "records":  847
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -84.0,
+                      "records":  2640
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -83.0,
+                      "records":  3538
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -82.0,
+                      "records":  1431
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -81.0,
+                      "records":  2215
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -80.0,
+                      "records":  3949
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -79.0,
+                      "records":  24826
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -78.0,
+                      "records":  2889
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -77.0,
+                      "records":  404
+                  },
+                  {
+                      "latitude":  36.0,
+                      "longitude":  -76.0,
+                      "records":  95
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -122.0,
+                      "records":  21965
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -121.0,
+                      "records":  4760
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -120.0,
+                      "records":  10093
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -119.0,
+                      "records":  1367
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -118.0,
+                      "records":  351
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -117.0,
+                      "records":  8
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -115.0,
+                      "records":  35
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -114.0,
+                      "records":  376
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -113.0,
+                      "records":  283
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -112.0,
+                      "records":  47
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -111.0,
+                      "records":  16
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -110.0,
+                      "records":  77
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -109.0,
+                      "records":  63
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -108.0,
+                      "records":  54
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -107.0,
+                      "records":  85
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -106.0,
+                      "records":  90
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -105.0,
+                      "records":  135
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -104.0,
+                      "records":  80
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -103.0,
+                      "records":  47
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -101.0,
+                      "records":  3
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -100.0,
+                      "records":  18
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -99.0,
+                      "records":  16
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -98.0,
+                      "records":  11
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -97.0,
+                      "records":  9
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -96.0,
+                      "records":  12
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -95.0,
+                      "records":  48
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -94.0,
+                      "records":  107
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -93.0,
+                      "records":  2896
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -92.0,
+                      "records":  40
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -91.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -90.0,
+                      "records":  58
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -89.0,
+                      "records":  43
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -88.0,
+                      "records":  54
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -87.0,
+                      "records":  270
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -86.0,
+                      "records":  53
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -85.0,
+                      "records":  32
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -84.0,
+                      "records":  135
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -83.0,
+                      "records":  194
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -82.0,
+                      "records":  1133
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -81.0,
+                      "records":  2187
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -80.0,
+                      "records":  3726
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -79.0,
+                      "records":  1349
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -78.0,
+                      "records":  4293
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -77.0,
+                      "records":  8678
+                  },
+                  {
+                      "latitude":  37.0,
+                      "longitude":  -76.0,
+                      "records":  12167
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -123.0,
+                      "records":  5672
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -122.0,
+                      "records":  39500
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -121.0,
+                      "records":  16758
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -120.0,
+                      "records":  1808
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -119.0,
+                      "records":  356
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -118.0,
+                      "records":  25
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -117.0,
+                      "records":  14
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -116.0,
+                      "records":  2
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -115.0,
+                      "records":  15
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -114.0,
+                      "records":  10
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -113.0,
+                      "records":  648
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -112.0,
+                      "records":  116
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -111.0,
+                      "records":  54
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -110.0,
+                      "records":  6
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -109.0,
+                      "records":  153
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -108.0,
+                      "records":  89
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -107.0,
+                      "records":  55
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -106.0,
+                      "records":  198
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -105.0,
+                      "records":  1211
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -104.0,
+                      "records":  270
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -103.0,
+                      "records":  133
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -102.0,
+                      "records":  33
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -101.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -100.0,
+                      "records":  27
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -99.0,
+                      "records":  10
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -98.0,
+                      "records":  15
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -97.0,
+                      "records":  644
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -96.0,
+                      "records":  16
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -95.0,
+                      "records":  3
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -94.0,
+                      "records":  17
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -93.0,
+                      "records":  61
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -92.0,
+                      "records":  86
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -91.0,
+                      "records":  176
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -90.0,
+                      "records":  374
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -89.0,
+                      "records":  89
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -88.0,
+                      "records":  91
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -87.0,
+                      "records":  299
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -86.0,
+                      "records":  1707
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -85.0,
+                      "records":  362
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -84.0,
+                      "records":  243
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -83.0,
+                      "records":  78
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -82.0,
+                      "records":  1945
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -81.0,
+                      "records":  632
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -80.0,
+                      "records":  908
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -79.0,
+                      "records":  5236
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -78.0,
+                      "records":  9504
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -77.0,
+                      "records":  16847
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -76.0,
+                      "records":  846
+                  },
+                  {
+                      "latitude":  38.0,
+                      "longitude":  -75.0,
+                      "records":  484
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -124.0,
+                      "records":  484
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -123.0,
+                      "records":  3568
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -122.0,
+                      "records":  6919
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -121.0,
+                      "records":  22066
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -120.0,
+                      "records":  3157
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -119.0,
+                      "records":  181
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -118.0,
+                      "records":  9
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -117.0,
+                      "records":  17
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -116.0,
+                      "records":  5
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -115.0,
+                      "records":  68
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -114.0,
+                      "records":  13
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -113.0,
+                      "records":  142
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -112.0,
+                      "records":  575
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -111.0,
+                      "records":  167
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -110.0,
+                      "records":  184
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -109.0,
+                      "records":  91
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -108.0,
+                      "records":  281
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -107.0,
+                      "records":  142
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -106.0,
+                      "records":  531
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -105.0,
+                      "records":  2500
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -104.0,
+                      "records":  153
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -103.0,
+                      "records":  138
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -102.0,
+                      "records":  48
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -101.0,
+                      "records":  2
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -98.0,
+                      "records":  10
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -97.0,
+                      "records":  38
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -96.0,
+                      "records":  72
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -95.0,
+                      "records":  12282
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -94.0,
+                      "records":  3957
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -93.0,
+                      "records":  192
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -92.0,
+                      "records":  336
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -91.0,
+                      "records":  1093
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -90.0,
+                      "records":  4152
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -89.0,
+                      "records":  77
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -88.0,
+                      "records":  56
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -87.0,
+                      "records":  463
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -86.0,
+                      "records":  602
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -85.0,
+                      "records":  2268
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -84.0,
+                      "records":  3189
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -83.0,
+                      "records":  119
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -82.0,
+                      "records":  537
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -81.0,
+                      "records":  411
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -80.0,
+                      "records":  265
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -79.0,
+                      "records":  1123
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -78.0,
+                      "records":  9076
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -77.0,
+                      "records":  58870
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -76.0,
+                      "records":  4632
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -75.0,
+                      "records":  1108
+                  },
+                  {
+                      "latitude":  39.0,
+                      "longitude":  -74.0,
+                      "records":  89
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -124.0,
+                      "records":  782
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -123.0,
+                      "records":  396
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -122.0,
+                      "records":  3045
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -121.0,
+                      "records":  1000
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -120.0,
+                      "records":  2186
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -119.0,
+                      "records":  237
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -118.0,
+                      "records":  17
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -117.0,
+                      "records":  5
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -116.0,
+                      "records":  24
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -115.0,
+                      "records":  21
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -114.0,
+                      "records":  5
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -113.0,
+                      "records":  16
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -112.0,
+                      "records":  2837
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -111.0,
+                      "records":  578
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -110.0,
+                      "records":  136
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -109.0,
+                      "records":  37
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -108.0,
+                      "records":  181
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -107.0,
+                      "records":  796
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -106.0,
+                      "records":  1357
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -105.0,
+                      "records":  11263
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -104.0,
+                      "records":  328
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -103.0,
+                      "records":  52
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -102.0,
+                      "records":  15
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -101.0,
+                      "records":  4
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -100.0,
+                      "records":  6
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -99.0,
+                      "records":  9
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -98.0,
+                      "records":  4
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -97.0,
+                      "records":  8
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -96.0,
+                      "records":  9
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -95.0,
+                      "records":  144
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -94.0,
+                      "records":  21
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -93.0,
+                      "records":  6
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -92.0,
+                      "records":  24
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -91.0,
+                      "records":  24
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -90.0,
+                      "records":  70
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -89.0,
+                      "records":  70
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -88.0,
+                      "records":  122
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -87.0,
+                      "records":  818
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -86.0,
+                      "records":  6807
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -85.0,
+                      "records":  473
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -84.0,
+                      "records":  5564
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -83.0,
+                      "records":  5940
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -82.0,
+                      "records":  360
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -81.0,
+                      "records":  457
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -80.0,
+                      "records":  5965
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -79.0,
+                      "records":  3602
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -78.0,
+                      "records":  4265
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -77.0,
+                      "records":  10967
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -76.0,
+                      "records":  17061
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -75.0,
+                      "records":  30631
+                  },
+                  {
+                      "latitude":  40.0,
+                      "longitude":  -74.0,
+                      "records":  4907
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -124.0,
+                      "records":  1613
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -123.0,
+                      "records":  454
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -122.0,
+                      "records":  1824
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -121.0,
+                      "records":  350
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -120.0,
+                      "records":  58
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -119.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -118.0,
+                      "records":  91
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -117.0,
+                      "records":  82
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -116.0,
+                      "records":  217
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -115.0,
+                      "records":  139
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -114.0,
+                      "records":  98
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -113.0,
+                      "records":  185
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -112.0,
+                      "records":  9866
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -111.0,
+                      "records":  814
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -110.0,
+                      "records":  142
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -109.0,
+                      "records":  26
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -108.0,
+                      "records":  15
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -107.0,
+                      "records":  7
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -106.0,
+                      "records":  121
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -105.0,
+                      "records":  795
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -104.0,
+                      "records":  107
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -103.0,
+                      "records":  114
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -102.0,
+                      "records":  59
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -101.0,
+                      "records":  29
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -100.0,
+                      "records":  48
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -99.0,
+                      "records":  28
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -98.0,
+                      "records":  36
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -97.0,
+                      "records":  125
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -96.0,
+                      "records":  1401
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -95.0,
+                      "records":  208
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -94.0,
+                      "records":  233
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -93.0,
+                      "records":  85
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -92.0,
+                      "records":  92
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -91.0,
+                      "records":  44
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -90.0,
+                      "records":  183
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -89.0,
+                      "records":  229
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -88.0,
+                      "records":  452
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -87.0,
+                      "records":  974
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -86.0,
+                      "records":  187
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -85.0,
+                      "records":  520
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -84.0,
+                      "records":  357
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -83.0,
+                      "records":  538
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -82.0,
+                      "records":  4178
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -81.0,
+                      "records":  1851
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -80.0,
+                      "records":  2170
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -79.0,
+                      "records":  3251
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -78.0,
+                      "records":  4248
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -77.0,
+                      "records":  4392
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -76.0,
+                      "records":  3814
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -75.0,
+                      "records":  4400
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -74.0,
+                      "records":  91081
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -73.0,
+                      "records":  14139
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -72.0,
+                      "records":  1175
+                  },
+                  {
+                      "latitude":  41.0,
+                      "longitude":  -71.0,
+                      "records":  9
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -124.0,
+                      "records":  1034
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -123.0,
+                      "records":  2050
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -122.0,
+                      "records":  949
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -121.0,
+                      "records":  187
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -120.0,
+                      "records":  178
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -119.0,
+                      "records":  15
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -118.0,
+                      "records":  85
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -116.0,
+                      "records":  11
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -115.0,
+                      "records":  24
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -114.0,
+                      "records":  5
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -113.0,
+                      "records":  52
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -112.0,
+                      "records":  435
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -111.0,
+                      "records":  9
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -110.0,
+                      "records":  29
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -109.0,
+                      "records":  319
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -108.0,
+                      "records":  200
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -107.0,
+                      "records":  245
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -106.0,
+                      "records":  158
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -105.0,
+                      "records":  84
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -104.0,
+                      "records":  12
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -103.0,
+                      "records":  10
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -101.0,
+                      "records":  3
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -100.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -99.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -97.0,
+                      "records":  30
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -96.0,
+                      "records":  113
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -95.0,
+                      "records":  22
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -94.0,
+                      "records":  1832
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -93.0,
+                      "records":  400
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -92.0,
+                      "records":  887
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -91.0,
+                      "records":  428
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -90.0,
+                      "records":  91
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -89.0,
+                      "records":  363
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -88.0,
+                      "records":  22376
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -87.0,
+                      "records":  2227
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -86.0,
+                      "records":  1736
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -85.0,
+                      "records":  906
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -84.0,
+                      "records":  2850
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -83.0,
+                      "records":  10382
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -82.0,
+                      "records":  452
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -81.0,
+                      "records":  465
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -80.0,
+                      "records":  868
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -79.0,
+                      "records":  851
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -78.0,
+                      "records":  373
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -77.0,
+                      "records":  747
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -76.0,
+                      "records":  960
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -75.0,
+                      "records":  290
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -74.0,
+                      "records":  4867
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -73.0,
+                      "records":  9106
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -72.0,
+                      "records":  1491
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -71.0,
+                      "records":  5818
+                  },
+                  {
+                      "latitude":  42.0,
+                      "longitude":  -70.0,
+                      "records":  52
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -124.0,
+                      "records":  608
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -123.0,
+                      "records":  926
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -122.0,
+                      "records":  596
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -121.0,
+                      "records":  78
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -120.0,
+                      "records":  30
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -119.0,
+                      "records":  33
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -118.0,
+                      "records":  116
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -117.0,
+                      "records":  100
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -116.0,
+                      "records":  14
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -115.0,
+                      "records":  15
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -114.0,
+                      "records":  21
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -113.0,
+                      "records":  2
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -112.0,
+                      "records":  11
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -111.0,
+                      "records":  11
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -110.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -108.0,
+                      "records":  3
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -107.0,
+                      "records":  5
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -106.0,
+                      "records":  57
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -105.0,
+                      "records":  16
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -104.0,
+                      "records":  10
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -98.0,
+                      "records":  2
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -97.0,
+                      "records":  7
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -96.0,
+                      "records":  28
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -95.0,
+                      "records":  10
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -94.0,
+                      "records":  16
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -93.0,
+                      "records":  75
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -92.0,
+                      "records":  19
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -91.0,
+                      "records":  15
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -90.0,
+                      "records":  118
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -89.0,
+                      "records":  1616
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -88.0,
+                      "records":  4062
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -86.0,
+                      "records":  6264
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -85.0,
+                      "records":  911
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -84.0,
+                      "records":  5204
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -83.0,
+                      "records":  1199
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -82.0,
+                      "records":  142
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -79.0,
+                      "records":  3323
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -78.0,
+                      "records":  4765
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -77.0,
+                      "records":  1225
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -76.0,
+                      "records":  2088
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -75.0,
+                      "records":  630
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -74.0,
+                      "records":  6426
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -73.0,
+                      "records":  222
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -72.0,
+                      "records":  264
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -71.0,
+                      "records":  1391
+                  },
+                  {
+                      "latitude":  43.0,
+                      "longitude":  -70.0,
+                      "records":  6
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -124.0,
+                      "records":  621
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -123.0,
+                      "records":  1694
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -122.0,
+                      "records":  665
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -121.0,
+                      "records":  1549
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -120.0,
+                      "records":  133
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -119.0,
+                      "records":  259
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -118.0,
+                      "records":  196
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -117.0,
+                      "records":  920
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -116.0,
+                      "records":  1867
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -113.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -112.0,
+                      "records":  15
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -111.0,
+                      "records":  14
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -107.0,
+                      "records":  2
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -106.0,
+                      "records":  15
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -105.0,
+                      "records":  6
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -104.0,
+                      "records":  6
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -103.0,
+                      "records":  2
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -102.0,
+                      "records":  3
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -96.0,
+                      "records":  393
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -95.0,
+                      "records":  545
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -94.0,
+                      "records":  1311
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -93.0,
+                      "records":  2228
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -92.0,
+                      "records":  1230
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -91.0,
+                      "records":  285
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -90.0,
+                      "records":  289
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -89.0,
+                      "records":  290
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -88.0,
+                      "records":  683
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -86.0,
+                      "records":  19
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -85.0,
+                      "records":  64
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -84.0,
+                      "records":  193
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -76.0,
+                      "records":  105
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -75.0,
+                      "records":  13
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -74.0,
+                      "records":  156
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -73.0,
+                      "records":  61
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -72.0,
+                      "records":  62
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -71.0,
+                      "records":  17
+                  },
+                  {
+                      "latitude":  44.0,
+                      "longitude":  -70.0,
+                      "records":  58
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -124.0,
+                      "records":  864
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -123.0,
+                      "records":  5319
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -122.0,
+                      "records":  981
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -121.0,
+                      "records":  633
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -120.0,
+                      "records":  174
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -119.0,
+                      "records":  116
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -118.0,
+                      "records":  1797
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -117.0,
+                      "records":  201
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -116.0,
+                      "records":  9
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -113.0,
+                      "records":  75
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -112.0,
+                      "records":  105
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -111.0,
+                      "records":  379
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -110.0,
+                      "records":  2
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -109.0,
+                      "records":  117
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -107.0,
+                      "records":  278
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -106.0,
+                      "records":  3
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -105.0,
+                      "records":  52
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -104.0,
+                      "records":  3
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -103.0,
+                      "records":  8
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -102.0,
+                      "records":  2
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -96.0,
+                      "records":  208
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -95.0,
+                      "records":  650
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -94.0,
+                      "records":  3106
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -93.0,
+                      "records":  21202
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -92.0,
+                      "records":  287
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -91.0,
+                      "records":  147
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -90.0,
+                      "records":  111
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -89.0,
+                      "records":  49
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -88.0,
+                      "records":  77
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -87.0,
+                      "records":  54
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -86.0,
+                      "records":  30
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -85.0,
+                      "records":  83
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -84.0,
+                      "records":  12
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -83.0,
+                      "records":  6
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -74.0,
+                      "records":  13
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -73.0,
+                      "records":  43
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -72.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -70.0,
+                      "records":  15
+                  },
+                  {
+                      "latitude":  45.0,
+                      "longitude":  -69.0,
+                      "records":  24
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -124.0,
+                      "records":  678
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -123.0,
+                      "records":  5553
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -122.0,
+                      "records":  771
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -121.0,
+                      "records":  607
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -120.0,
+                      "records":  388
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -119.0,
+                      "records":  1560
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -118.0,
+                      "records":  565
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -117.0,
+                      "records":  44
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -116.0,
+                      "records":  6
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -114.0,
+                      "records":  256
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -113.0,
+                      "records":  352
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -112.0,
+                      "records":  1097
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -111.0,
+                      "records":  2381
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -110.0,
+                      "records":  543
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -109.0,
+                      "records":  928
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -108.0,
+                      "records":  897
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -107.0,
+                      "records":  286
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -106.0,
+                      "records":  208
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -105.0,
+                      "records":  9
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -104.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -103.0,
+                      "records":  19
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -102.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -101.0,
+                      "records":  9
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -100.0,
+                      "records":  2
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -99.0,
+                      "records":  4
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -98.0,
+                      "records":  20
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -97.0,
+                      "records":  38
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -96.0,
+                      "records":  584
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -95.0,
+                      "records":  975
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -94.0,
+                      "records":  1389
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -93.0,
+                      "records":  960
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -92.0,
+                      "records":  25
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -91.0,
+                      "records":  6
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -90.0,
+                      "records":  28
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -89.0,
+                      "records":  3
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -86.0,
+                      "records":  6
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -85.0,
+                      "records":  49
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -84.0,
+                      "records":  6
+                  },
+                  {
+                      "latitude":  46.0,
+                      "longitude":  -68.0,
+                      "records":  2
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -124.0,
+                      "records":  68
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -123.0,
+                      "records":  1381
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -122.0,
+                      "records":  4370
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -121.0,
+                      "records":  131
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -120.0,
+                      "records":  60
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -119.0,
+                      "records":  12
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -118.0,
+                      "records":  9
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -117.0,
+                      "records":  12
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -116.0,
+                      "records":  167
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -115.0,
+                      "records":  697
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -114.0,
+                      "records":  1428
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -113.0,
+                      "records":  656
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -112.0,
+                      "records":  819
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -111.0,
+                      "records":  132
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -110.0,
+                      "records":  73
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -109.0,
+                      "records":  69
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -108.0,
+                      "records":  2
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -107.0,
+                      "records":  5
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -106.0,
+                      "records":  19
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -105.0,
+                      "records":  98
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -104.0,
+                      "records":  49
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -103.0,
+                      "records":  27
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -102.0,
+                      "records":  45
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -101.0,
+                      "records":  149
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -100.0,
+                      "records":  46
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -99.0,
+                      "records":  76
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -98.0,
+                      "records":  119
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -97.0,
+                      "records":  482
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -96.0,
+                      "records":  378
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -95.0,
+                      "records":  476
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -94.0,
+                      "records":  408
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -93.0,
+                      "records":  629
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -92.0,
+                      "records":  827
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -91.0,
+                      "records":  10
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -90.0,
+                      "records":  2
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -89.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  47.0,
+                      "longitude":  -88.0,
+                      "records":  2
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -125.0,
+                      "records":  8
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -124.0,
+                      "records":  65
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -123.0,
+                      "records":  384
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -122.0,
+                      "records":  6566
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -121.0,
+                      "records":  81
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -120.0,
+                      "records":  11
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -118.0,
+                      "records":  60
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -117.0,
+                      "records":  461
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -116.0,
+                      "records":  82
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -115.0,
+                      "records":  144
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -114.0,
+                      "records":  1153
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -113.0,
+                      "records":  42
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -112.0,
+                      "records":  118
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -111.0,
+                      "records":  86
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -110.0,
+                      "records":  24
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -109.0,
+                      "records":  13
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -108.0,
+                      "records":  8
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -107.0,
+                      "records":  15
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -106.0,
+                      "records":  45
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -105.0,
+                      "records":  7
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -104.0,
+                      "records":  55
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -103.0,
+                      "records":  52
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -102.0,
+                      "records":  17
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -101.0,
+                      "records":  50
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -100.0,
+                      "records":  13
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -99.0,
+                      "records":  9
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -98.0,
+                      "records":  10
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -97.0,
+                      "records":  99
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -96.0,
+                      "records":  86
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -95.0,
+                      "records":  153
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -94.0,
+                      "records":  96
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -93.0,
+                      "records":  179
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -92.0,
+                      "records":  54
+                  },
+                  {
+                      "latitude":  48.0,
+                      "longitude":  -91.0,
+                      "records":  8
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -123.0,
+                      "records":  86
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -122.0,
+                      "records":  304
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -121.0,
+                      "records":  6
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -120.0,
+                      "records":  6
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -119.0,
+                      "records":  5
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -116.0,
+                      "records":  20
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -115.0,
+                      "records":  45
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -114.0,
+                      "records":  6
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -113.0,
+                      "records":  46
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -112.0,
+                      "records":  28
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -111.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -110.0,
+                      "records":  53
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -109.0,
+                      "records":  32
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -105.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -104.0,
+                      "records":  3
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -103.0,
+                      "records":  14
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -102.0,
+                      "records":  3
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -101.0,
+                      "records":  6
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -100.0,
+                      "records":  1
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -97.0,
+                      "records":  10
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -96.0,
+                      "records":  30
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -95.0,
+                      "records":  46
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -94.0,
+                      "records":  16
+                  },
+                  {
+                      "latitude":  49.0,
+                      "longitude":  -93.0,
+                      "records":  31
+                  }
+              ],
+    "note":  "These are counts of recorded accidents in the selected data. They are not risk or rates, and changes can reflect data collection."
+}
+=== examples/predict_request.json
+{
+  "start_time": "2022-11-15T17:30:00",
+  "latitude": 34.0522,
+  "longitude": -118.2437,
+  "state": "CA",
+  "timezone": "US/Pacific",
+  "temperature_f": 68,
+  "wind_chill_f": 68,
+  "humidity_percent": 55,
+  "pressure_in": 29.9,
+  "visibility_mi": 10,
+  "wind_speed_mph": 6,
+  "precipitation_in": 0,
+  "wind_direction": "West",
+  "weather": "Clear",
+  "sunrise_sunset": "Night",
+  "civil_twilight": "Day",
+  "road_features": ["Traffic_Signal"]
+}

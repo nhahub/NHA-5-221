@@ -1,0 +1,114 @@
+table 'Dim Location'
+	lineageTag: 0d57e960-dc42-4acb-a4f2-f70fa161eccf
+
+	column State
+		dataType: string
+		lineageTag: 99db21c0-5bb5-4fe6-8e84-be3afd913ec3
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column County
+		dataType: string
+		lineageTag: 5765d30d-8631-4223-b3ee-c83cad52b2b3
+		dataCategory: County
+		summarizeBy: none
+		sourceColumn: County
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 03e21fd9-2cb9-49a4-98c9-79605d56aef0
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zipcode
+		dataType: string
+		lineageTag: 345e501e-9913-4954-a034-59faca3fbc84
+		dataCategory: PostalCode
+		summarizeBy: none
+		sourceColumn: Zipcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Timezone
+		dataType: string
+		lineageTag: 5e0f6bbd-687b-465b-842e-cb1eb97613ee
+		summarizeBy: none
+		sourceColumn: Timezone
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Location Key'
+		dataType: string
+		lineageTag: 49416e7a-5b2c-44a5-8c68-a80a83dc2d28
+		summarizeBy: none
+		sourceColumn: Location Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Airport_Code
+		dataType: string
+		lineageTag: 14304570-c226-4b3b-9722-3b55cf49fc02
+		summarizeBy: none
+		sourceColumn: Airport_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'State Hierarchy'
+		lineageTag: f701e7f1-09ee-4f7c-ae7a-ede35412ba06
+
+		level State
+			lineageTag: e1e7a70c-e179-4f41-8a17-0483f495bd79
+			column: State
+
+		level County
+			lineageTag: 8109bae8-7e05-4ab8-9b8d-5b70bed674a9
+			column: County
+
+		level City
+			lineageTag: 415d4ab4-7f8d-4c25-b60d-6c1090776687
+			column: City
+
+	partition 'Dim Location' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\PC\Desktop\Final Project\US_Accidents_March23.parquet")),
+				    #"Removed Other Columns" = Table.SelectColumns(Source, {"State", "County", "City", "Zipcode", "Timezone", "Airport_Code"}),
+				    #"Timezone Counts" = Table.Group(Table.SelectRows(#"Removed Other Columns", each [Timezone] <> null and [Timezone] <> ""), {"State", "Timezone"}, {{"Count", each Table.RowCount(_), Int64.Type}}),
+				    #"State Timezone Lookup" = Table.Buffer(Table.Group(#"Timezone Counts", {"State"}, {{"Common Timezone", each Table.Max(_, "Count")[Timezone], type text}})),
+				    #"Airport Counts" = Table.Group(Table.SelectRows(#"Removed Other Columns", each [Airport_Code] <> null and [Airport_Code] <> ""), {"State", "City", "Airport_Code"}, {{"Count", each Table.RowCount(_), Int64.Type}}),
+				    #"City Airport Lookup" = Table.Buffer(Table.Group(#"Airport Counts", {"State", "City"}, {{"Common Airport", each Table.Max(_, "Count")[Airport_Code], type text}})),
+				    #"Zipcode Counts" = Table.Group(Table.SelectRows(#"Removed Other Columns", each [Zipcode] <> null and [Zipcode] <> ""), {"State", "City", "Zipcode"}, {{"Count", each Table.RowCount(_), Int64.Type}}),
+				    #"City Zipcode Lookup" = Table.Buffer(Table.Group(#"Zipcode Counts", {"State", "City"}, {{"Common Zipcode", each Table.Max(_, "Count")[Zipcode], type text}})),
+				    #"Distinct Locations" = Table.Distinct(#"Removed Other Columns"),
+				    #"Merged Timezone Lookup" = Table.NestedJoin(#"Distinct Locations", {"State"}, #"State Timezone Lookup", {"State"}, "TZ", JoinKind.LeftOuter),
+				    #"Expanded Timezone Lookup" = Table.ExpandTableColumn(#"Merged Timezone Lookup", "TZ", {"Common Timezone"}, {"Common Timezone"}),
+				    #"Merged Airport Lookup" = Table.NestedJoin(#"Expanded Timezone Lookup", {"State", "City"}, #"City Airport Lookup", {"State", "City"}, "AP", JoinKind.LeftOuter),
+				    #"Expanded Airport Lookup" = Table.ExpandTableColumn(#"Merged Airport Lookup", "AP", {"Common Airport"}, {"Common Airport"}),
+				    #"Merged Zipcode Lookup" = Table.NestedJoin(#"Expanded Airport Lookup", {"State", "City"}, #"City Zipcode Lookup", {"State", "City"}, "ZP", JoinKind.LeftOuter),
+				    #"Expanded Zipcode Lookup" = Table.ExpandTableColumn(#"Merged Zipcode Lookup", "ZP", {"Common Zipcode"}, {"Common Zipcode"}),
+				    #"Filled Timezone" = Table.ReplaceValue(#"Expanded Zipcode Lookup", each [Timezone], each if [Timezone] = null or [Timezone] = "" then [Common Timezone] else [Timezone], Replacer.ReplaceValue, {"Timezone"}),
+				    #"Filled Airport Code" = Table.ReplaceValue(#"Filled Timezone", each [Airport_Code], each if [Airport_Code] = null or [Airport_Code] = "" then (if [Common Airport] = null then "Unknown" else [Common Airport]) else [Airport_Code], Replacer.ReplaceValue, {"Airport_Code"}),
+				    #"Filled Zipcode" = Table.ReplaceValue(#"Filled Airport Code", each [Zipcode], each if [Zipcode] = null or [Zipcode] = "" then (if [Common Zipcode] = null then "Unknown" else [Common Zipcode]) else [Zipcode], Replacer.ReplaceValue, {"Zipcode"}),
+				    #"Removed Lookup Columns" = Table.RemoveColumns(#"Filled Zipcode", {"Common Timezone", "Common Airport", "Common Zipcode"}),
+				    #"Filled City Unknown" = Table.ReplaceValue(Table.ReplaceValue(#"Removed Lookup Columns", null, "Unknown", Replacer.ReplaceValue, {"City"}), "", "Unknown", Replacer.ReplaceValue, {"City"}),
+				    #"Cleaned City Names" = Table.TransformColumns(#"Filled City Unknown", {{"City", each Text.Proper(Text.Trim(_)), type text}, {"Zipcode", each if _ <> null and Text.Contains(_, "-") then Text.BeforeDelimiter(_, "-") else _, type text}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Cleaned City Names", {{"State", type text}, {"County", type text}, {"City", type text}, {"Zipcode", type text}, {"Timezone", type text}, {"Airport_Code", type text}}),
+				    #"Added Location Key" = Table.AddColumn(#"Changed Type", "Location Key", each Text.Combine({[State] ?? "", [County] ?? "", [City] ?? "", [Zipcode] ?? "", [Timezone] ?? "", [Airport_Code] ?? ""}, "|"), type text),
+				    #"Removed Duplicates" = Table.Distinct(#"Added Location Key", {"Location Key", Comparer.OrdinalIgnoreCase}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Removed Duplicates", {"Location Key", "State", "County", "City", "Zipcode", "Timezone", "Airport_Code"})
+				in
+				    #"Reordered Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

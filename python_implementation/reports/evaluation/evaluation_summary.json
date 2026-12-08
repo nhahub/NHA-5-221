@@ -1,0 +1,11 @@
+{
+  "mode": "full",
+  "selected_model": "boosting_unweighted_core",
+  "status_counts": {
+    "pass": 3,
+    "info": 0,
+    "warn": 0,
+    "fail": 0
+  },
+  "elapsed_seconds": 181.4
+}

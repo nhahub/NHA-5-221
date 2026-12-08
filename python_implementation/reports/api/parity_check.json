@@ -1,0 +1,54 @@
+{
+  "status": "pass",
+  "rows_compared": 200,
+  "rows_rejected": 0,
+  "largest_probability_difference": 0.0,
+  "model_version": "boosting_unweighted_core@2026-12-04T09:12:00+00:00",
+  "example": {
+    "request": {
+      "start_time": "2021-06-16T18:51:44",
+      "latitude": 39.734127,
+      "longitude": -84.20517,
+      "temperature_f": 78.0,
+      "wind_chill_f": 78.0,
+      "humidity_percent": 25.0,
+      "pressure_in": 28.97,
+      "visibility_mi": 10.0,
+      "wind_speed_mph": 8.0,
+      "precipitation_in": 0.0,
+      "state": "OH",
+      "timezone": "US/Eastern",
+      "wind_direction": "North",
+      "weather": "Clear",
+      "sunrise_sunset": "Day",
+      "civil_twilight": "Day",
+      "road_features": []
+    },
+    "response": {
+      "predicted_severity": 2,
+      "interpretation": "Category 2 of 4: a lower-middle reported impact on traffic.",
+      "probabilities": [
+        {
+          "severity": 1,
+          "probability": 0.013185002841055393
+        },
+        {
+          "severity": 2,
+          "probability": 0.6692887544631958
+        },
+        {
+          "severity": 3,
+          "probability": 0.29435229301452637
+        },
+        {
+          "severity": 4,
+          "probability": 0.023173918947577477
+        }
+      ],
+      "model_version": "boosting_unweighted_core@2026-12-04T09:12:00+00:00",
+      "imputed_fields": [],
+      "reliability": "On the 2022-2023 test period, 93.0% of predictions of category 2 matched the record, and the model found 83.9% of recorded category 2 cases.",
+      "disclaimer": "Severity is the dataset's reported traffic-impact category. It is not injury or fatality risk, not a forecast that an accident will occur, and not safety or emergency advice."
+    }
+  }
+}

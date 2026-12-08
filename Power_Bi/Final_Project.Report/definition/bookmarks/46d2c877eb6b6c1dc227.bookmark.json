@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "When It Happens - Filters Closed",
+  "name": "46d2c877eb6b6c1dc227",
+  "options": {
+    "targetVisualNames": [
+      "d9d0533274fc6aae76c2",
+      "df728ce5b233840fc49c",
+      "8ae438313984ceab2232",
+      "940df1acf47cce1eee14",
+      "611585e3e89c4c4fd4ef",
+      "986424b658be91cfa41a",
+      "2673340c46df57731e55",
+      "d2cb2f169f6013e33924",
+      "2d360e2183594ce853f1",
+      "d49034b6c8e36e668061",
+      "30043a33077dedb6bd90",
+      "54c96b1b1434cbb8bc89"
+    ]
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "3d4184b4a2c269e06ba1",
+    "sections": {
+      "3d4184b4a2c269e06ba1": {
+        "visualContainers": {
+          "d9d0533274fc6aae76c2": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "df728ce5b233840fc49c": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "8ae438313984ceab2232": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "940df1acf47cce1eee14": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "611585e3e89c4c4fd4ef": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "986424b658be91cfa41a": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "2673340c46df57731e55": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "d2cb2f169f6013e33924": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "2d360e2183594ce853f1": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "d49034b6c8e36e668061": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "30043a33077dedb6bd90": {
+            "singleVisual": {}
+          },
+          "54c96b1b1434cbb8bc89": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+table Conditions
+	lineageTag: f255a3a4-5eea-4a20-87de-6eb26a878a4e
+
+	column Condition
+		lineageTag: ab906323-827b-4728-9485-c8a4233fed30
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Condition]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Condition Order'
+		formatString: 0
+		lineageTag: 0caa1d53-af83-4da4-bd47-cfd2234f580e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Condition Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Conditions = calculated
+		mode: import
+		source = DATATABLE("Condition", STRING, "Condition Order", INTEGER, {{"Visibility under 1 mile", 1}, {"Fog / Haze", 2}, {"Thunderstorm", 3}, {"Snow / Ice", 4}, {"Rain", 5}, {"Night", 6}, {"At a junction", 7}, {"All accidents (baseline)", 8}, {"Cloudy", 9}, {"Daytime", 10}, {"Clear weather", 11}, {"At a traffic signal", 12}})
+
+	annotation PBI_Id = dbb1e19ecea64e83997e6d53bcd679ab
+

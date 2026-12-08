@@ -1,0 +1,101 @@
+{
+  "name": "US Road Accidents Dark",
+  "dataColors": [
+    "#F2B134", "#3DA5D9", "#2EC4B6", "#E63946", "#8E7CC3",
+    "#6FCF97", "#F4A261", "#56CCF2", "#BB86FC", "#FF8FA3"
+  ],
+  "background": "#0B0F1A",
+  "foreground": "#F5F5F5",
+  "tableAccent": "#F2B134",
+  "good": "#2EC4B6",
+  "bad": "#E63946",
+  "neutral": "#F2B134",
+  "maximum": "#F2B134",
+  "center": "#3DA5D9",
+  "minimum": "#0B0F1A",
+  "null": "#555555",
+  "textClasses": {
+    "callout": { "fontSize": 32, "color": "#F5F5F5", "fontFace": "Segoe UI Semibold" },
+    "title": { "fontSize": 16, "color": "#F5F5F5", "fontFace": "Segoe UI Semibold" },
+    "header": { "fontSize": 13, "color": "#C9CDD3", "fontFace": "Segoe UI" },
+    "label": { "fontSize": 11, "color": "#C9CDD3", "fontFace": "Segoe UI" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#131826" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#2A3242" } }, "radius": 8 }],
+        "outspacePane": [{ "titleSize": 12 }],
+        "title": [{ "show": true, "fontColor": { "solid": { "color": "#F5F5F5" } }, "background": { "solid": { "color": "#00000000" } }, "fontSize": 13, "bold": true }],
+        "subTitle": [{ "fontColor": { "solid": { "color": "#9AA3B2" } } }],
+        "divider": [{ "show": false }],
+        "visualHeader": [{ "show": true }],
+        "visualHeaderTooltip": [{ "show": true }],
+        "general": [{ "responsive": true }]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [{ "color": { "solid": { "color": "#F5F5F5" } }, "fontSize": 28 }],
+        "categoryLabels": [{ "color": { "solid": { "color": "#9AA3B2" } }, "fontSize": 12 }],
+        "background": [{ "show": true, "color": { "solid": { "color": "#131826" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#2A3242" } }, "radius": 10 }]
+      }
+    },
+    "multiRowCard": {
+      "*": {
+        "card": [{ "backgroundColor": { "solid": { "color": "#131826" } } }],
+        "categoryLabels": [{ "color": { "solid": { "color": "#9AA3B2" } }, "fontSize": 11 }],
+        "dataLabels": [{ "color": { "solid": { "color": "#F5F5F5" } }, "fontSize": 20 }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#131826" } } }],
+        "items": [{ "fontColor": { "solid": { "color": "#F5F5F5" } }, "background": { "solid": { "color": "#1B2232" } } }],
+        "header": [{ "show": true, "fontColor": { "solid": { "color": "#F5F5F5" } }, "background": { "solid": { "color": "#131826" } } }]
+      }
+    },
+    "columnChart": {
+      "*": {
+        "valueAxis": [{ "gridlineColor": { "solid": { "color": "#2A3242" } }, "labelColor": { "solid": { "color": "#C9CDD3" } } }],
+        "categoryAxis": [{ "labelColor": { "solid": { "color": "#C9CDD3" } }, "gridlineColor": { "solid": { "color": "#2A3242" } } }],
+        "dataPoint": [{ "defaultColor": { "solid": { "color": "#F2B134" } } }],
+        "legend": [{ "labelColor": { "solid": { "color": "#C9CDD3" } } }],
+        "dataLabels": [{ "color": { "solid": { "color": "#F5F5F5" } } }]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "valueAxis": [{ "gridlineColor": { "solid": { "color": "#2A3242" } }, "labelColor": { "solid": { "color": "#C9CDD3" } } }],
+        "categoryAxis": [{ "labelColor": { "solid": { "color": "#C9CDD3" } }, "gridlineColor": { "solid": { "color": "#2A3242" } } }],
+        "dataPoint": [{ "defaultColor": { "solid": { "color": "#3DA5D9" } } }],
+        "legend": [{ "labelColor": { "solid": { "color": "#C9CDD3" } } }]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#131826" } } }],
+        "columnHeaders": [{ "fontColor": { "solid": { "color": "#F5F5F5" } }, "backColor": { "solid": { "color": "#1B2232" } } }],
+        "values": [{ "fontColorPrimary": { "solid": { "color": "#C9CDD3" } }, "backColorPrimary": { "solid": { "color": "#131826" } } }]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [{ "fontColor": { "solid": { "color": "#F5F5F5" } }, "backColor": { "solid": { "color": "#1B2232" } } }],
+        "values": [{ "fontColorPrimary": { "solid": { "color": "#C9CDD3" } }, "backColorPrimary": { "solid": { "color": "#131826" } }, "backColorSecondary": { "solid": { "color": "#161D2B" } } }]
+      }
+    },
+    "map": {
+      "*": {
+        "dataPoint": [{ "defaultColor": { "solid": { "color": "#F2B134" } } }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#0B0F1A" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#0B0F1A" } } }]
+      }
+    }
+  }
+}

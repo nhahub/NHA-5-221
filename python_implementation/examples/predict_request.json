@@ -1,0 +1,19 @@
+{
+  "start_time": "2022-11-15T17:30:00",
+  "latitude": 34.0522,
+  "longitude": -118.2437,
+  "state": "CA",
+  "timezone": "US/Pacific",
+  "temperature_f": 68,
+  "wind_chill_f": 68,
+  "humidity_percent": 55,
+  "pressure_in": 29.9,
+  "visibility_mi": 10,
+  "wind_speed_mph": 6,
+  "precipitation_in": 0,
+  "wind_direction": "West",
+  "weather": "Clear",
+  "sunrise_sunset": "Night",
+  "civil_twilight": "Day",
+  "road_features": ["Traffic_Signal"]
+}

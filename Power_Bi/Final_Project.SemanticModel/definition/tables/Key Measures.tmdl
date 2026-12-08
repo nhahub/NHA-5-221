@@ -1,0 +1,167 @@
+table 'Key Measures'
+	lineageTag: 092e2df0-ec27-4c03-955b-7d7dd91ca009
+
+	measure 'Total Accidents' = COUNTROWS('Fact Accidents')
+		formatString: #,0
+		displayFolder: 1. Volume
+		lineageTag: 54cea0b0-0d04-430e-9744-1943f7a805bd
+
+	measure 'Avg Daily Accidents' =
+			VAR FirstDay = CALCULATE(MIN('Fact Accidents'[Start Date]), REMOVEFILTERS())
+			VAR LastDay = CALCULATE(MAX('Fact Accidents'[Start Date]), REMOVEFILTERS())
+			VAR DaysInPeriod = COUNTROWS(FILTER(VALUES('Dim Date'[Date]), 'Dim Date'[Date] >= FirstDay && 'Dim Date'[Date] <= LastDay))
+			RETURN DIVIDE([Total Accidents], DaysInPeriod)
+		formatString: #,0
+		displayFolder: 1. Volume
+		lineageTag: 883ed21c-3a2e-48dd-9c1d-9643b960ac95
+
+	measure 'YoY Change %' =
+			VAR LastDay = CALCULATE(MAX('Fact Accidents'[Start Date]), REMOVEFILTERS())
+			VAR CurrentDates = FILTER(VALUES('Dim Date'[Date]), 'Dim Date'[Date] <= LastDay)
+			VAR CurrentValue = CALCULATE([Total Accidents], CurrentDates)
+			VAR PreviousValue = CALCULATE(CALCULATE([Total Accidents], DATEADD('Dim Date'[Date], -1, YEAR)), CurrentDates)
+			RETURN IF(NOT ISBLANK(PreviousValue), DIVIDE(CurrentValue - PreviousValue, PreviousValue))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1. Volume
+		lineageTag: a3f78e8d-a152-4b7c-a316-376bfa8d40aa
+
+	measure '% of Total Accidents' = DIVIDE([Total Accidents], CALCULATE([Total Accidents], ALLSELECTED()))
+		formatString: 0.0%
+		displayFolder: 1. Volume
+		lineageTag: 1e58c50a-c7b1-43ae-9fdc-bd529d47970b
+
+	measure '30-Day Moving Average' =
+			VAR LastVisibleDate = MAX('Dim Date'[Date])
+			RETURN DIVIDE(CALCULATE([Total Accidents], DATESINPERIOD('Dim Date'[Date], LastVisibleDate, -30, DAY)), 30)
+		formatString: #,0
+		displayFolder: 1. Volume
+		lineageTag: 39c4b7e6-fc0a-4ffe-ba25-ae61bc418240
+
+	measure 'Severe Accidents' = CALCULATE([Total Accidents], KEEPFILTERS('Dim Severity'[Severity] = 4))
+		formatString: #,0
+		displayFolder: 2. Severity
+		lineageTag: a71008b7-c065-450e-86f1-b996537c09ec
+
+	measure 'Severe Accidents %' = DIVIDE([Severe Accidents], [Total Accidents])
+		formatString: 0.0%
+		displayFolder: 2. Severity
+		lineageTag: 3de7cedd-68d8-4a6b-98dd-7fecf48b89c0
+
+	measure 'Avg Severity' = AVERAGE('Fact Accidents'[Severity])
+		formatString: 0.00
+		displayFolder: 2. Severity
+		lineageTag: ef8cf4a9-cc3d-4345-be2e-4a72b51e5bc3
+
+	measure 'Severe % vs Average' = [Severe Accidents %] - CALCULATE([Severe Accidents %], ALLSELECTED())
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2. Severity
+		lineageTag: 2e407e55-7db2-4209-9360-dc999e04e9d8
+
+	measure 'Avg Duration (min)' = MEDIAN('Fact Accidents'[Duration (min)])
+		formatString: #,0
+		displayFolder: 3. Road Impact
+		lineageTag: 23b092f0-6374-4378-993a-b56ad28ea87e
+
+	measure 'Avg Distance (mi)' = AVERAGE('Fact Accidents'[Distance(mi)])
+		formatString: 0.00
+		displayFolder: 3. Road Impact
+		lineageTag: 5fa21f61-17a8-4dfc-8ae6-6e65d1b6798c
+
+	measure 'Night Accidents %' = DIVIDE(CALCULATE([Total Accidents], KEEPFILTERS('Dim Light'[Sunrise_Sunset] = "Night")), [Total Accidents])
+		formatString: 0.0%
+		displayFolder: 4. Time
+		lineageTag: 65001579-43dc-49c3-a17b-ae70c0fad85f
+
+	measure 'Weekend Accidents %' = DIVIDE(CALCULATE([Total Accidents], KEEPFILTERS('Dim Date'[Weekday Number] >= 6)), [Total Accidents])
+		formatString: 0.0%
+		displayFolder: 4. Time
+		lineageTag: f1f8e9fe-5e28-4965-97d7-d7d4bc695ae5
+
+	measure 'Rush Hour Accidents %' = DIVIDE(CALCULATE([Total Accidents], KEEPFILTERS('Fact Accidents'[Start Hour] IN {7, 8, 16, 17, 18})), [Total Accidents])
+		formatString: 0.0%
+		displayFolder: 4. Time
+		lineageTag: 71afd1cf-2952-4118-ad9d-0523c01ffec7
+
+	measure 'Peak Hour' =
+			VAR TopHour = MAXX(TOPN(1, VALUES('Fact Accidents'[Start Hour]), [Total Accidents]), 'Fact Accidents'[Start Hour])
+			RETURN IF(NOT ISBLANK(TopHour), FORMAT(TIME(TopHour, 0, 0), "h AM/PM"))
+		displayFolder: 4. Time
+		lineageTag: 559f71dc-1a3c-4ad1-b160-42052aa58016
+
+	measure 'Peak Month' = MAXX(TOPN(1, VALUES('Dim Date'[Month Name]), [Total Accidents]), 'Dim Date'[Month Name])
+		displayFolder: 4. Time
+		lineageTag: 1e87e438-705b-4858-999d-d250488355d5
+
+	measure 'Bad Weather Accidents %' = DIVIDE(CALCULATE([Total Accidents], KEEPFILTERS('Dim Weather'[Weather Group] IN {"Rain", "Snow / Ice", "Fog / Haze", "Thunderstorm", "Windy"})), [Total Accidents])
+		formatString: 0.0%
+		displayFolder: 5. Weather
+		lineageTag: c47fa9f2-5775-478b-81f4-253e4ffb5839
+
+	measure 'Low Visibility Accidents %' = DIVIDE(CALCULATE([Total Accidents], KEEPFILTERS('Fact Accidents'[Visibility(mi)] < 2)), [Total Accidents])
+		formatString: 0.0%
+		displayFolder: 5. Weather
+		lineageTag: 12bf6727-ff3f-4cbd-a935-e30bc0f60bc0
+
+	measure 'Junction Accidents %' = DIVIDE(CALCULATE([Total Accidents], KEEPFILTERS('Dim Road Features'[Junction] = TRUE())), [Total Accidents])
+		formatString: 0.0%
+		displayFolder: 6. Road
+		lineageTag: 62676be8-666b-49de-bb7c-64a9e436f558
+
+	measure 'Traffic Signal Accidents %' = DIVIDE(CALCULATE([Total Accidents], KEEPFILTERS('Dim Road Features'[Traffic_Signal] = TRUE())), [Total Accidents])
+		formatString: 0.0%
+		displayFolder: 6. Road
+		lineageTag: 043e1962-a1c7-4dc5-b7c4-a8493359643e
+
+	measure 'Top State' = MAXX(TOPN(1, VALUES('Dim Location'[State]), [Total Accidents]), 'Dim Location'[State])
+		displayFolder: 7. Location
+		lineageTag: 02d752c1-ed1d-4ee6-9110-580ae78cd76e
+
+	measure 'Selected Metric' =
+			SWITCH(SELECTEDVALUE('Metric Selector'[Metric], "Total Accidents"),
+				"Total Accidents", [Total Accidents],
+				"Severe Accidents %", [Severe Accidents %],
+				"Avg Duration (min)", [Avg Duration (min)],
+				"Avg Severity", [Avg Severity])
+		displayFolder: 8. Report
+		lineageTag: 645324c9-1e16-4b25-a88d-021ab67d2e00
+
+		formatStringDefinition =
+				SWITCH(SELECTEDVALUE('Metric Selector'[Metric], "Total Accidents"),
+					"Severe Accidents %", "0.0%",
+					"Avg Severity", "0.00",
+					"#,0")
+
+	measure 'Dynamic Title' =
+			VAR MetricName = SELECTEDVALUE('Metric Selector'[Metric], "Total Accidents")
+			VAR StateCount = COUNTROWS(VALUES('Dim Location'[State]))
+			VAR StateText = IF(NOT ISFILTERED('Dim Location'[State]), "All States", IF(StateCount <= 3, CONCATENATEX(VALUES('Dim Location'[State]), 'Dim Location'[State], ", "), StateCount & " States"))
+			VAR YearText = IF(NOT ISFILTERED('Dim Date'[Year]), "2016 – 2023", CONCATENATEX(VALUES('Dim Date'[Year]), 'Dim Date'[Year], ", ", 'Dim Date'[Year], ASC))
+			RETURN MetricName & "  |  " & StateText & "  |  " & YearText
+		displayFolder: 8. Report
+		lineageTag: d143746e-9a19-44cf-80dd-86b695e1e68b
+
+	measure 'Condition Severe %' = VAR C = SELECTEDVALUE('Conditions'[Condition]) RETURN SWITCH(C, "Visibility under 1 mile", CALCULATE([Severe Accidents %], KEEPFILTERS('Fact Accidents'[Visibility(mi)] < 1)), "Fog / Haze", CALCULATE([Severe Accidents %], KEEPFILTERS('Dim Weather'[Weather Group] = "Fog / Haze")), "Thunderstorm", CALCULATE([Severe Accidents %], KEEPFILTERS('Dim Weather'[Weather Group] = "Thunderstorm")), "Snow / Ice", CALCULATE([Severe Accidents %], KEEPFILTERS('Dim Weather'[Weather Group] = "Snow / Ice")), "Rain", CALCULATE([Severe Accidents %], KEEPFILTERS('Dim Weather'[Weather Group] = "Rain")), "Night", CALCULATE([Severe Accidents %], KEEPFILTERS('Dim Light'[Sunrise_Sunset] = "Night")), "At a junction", CALCULATE([Severe Accidents %], KEEPFILTERS('Dim Road Features'[Junction] = TRUE())), "All accidents (baseline)", [Severe Accidents %], "Cloudy", CALCULATE([Severe Accidents %], KEEPFILTERS('Dim Weather'[Weather Group] = "Cloudy")), "Daytime", CALCULATE([Severe Accidents %], KEEPFILTERS('Dim Light'[Sunrise_Sunset] = "Day")), "Clear weather", CALCULATE([Severe Accidents %], KEEPFILTERS('Dim Weather'[Weather Group] = "Clear")), "At a traffic signal", CALCULATE([Severe Accidents %], KEEPFILTERS('Dim Road Features'[Traffic_Signal] = TRUE())))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4f265613-a82d-47ee-850b-9d3887739349
+
+	measure 'Risk Multiplier' = VAR Baseline = CALCULATE([Severe Accidents %], REMOVEFILTERS('Conditions')) RETURN DIVIDE([Condition Severe %], Baseline)
+		lineageTag: 0612da6a-67bd-46ca-bcbc-0336bbd1c75a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cumulative Accidents %' = VAR CurrentValue = [Total Accidents] VAR AllStates = ADDCOLUMNS(ALLSELECTED('Dim Location'[State]), "@V", [Total Accidents]) VAR Above = FILTER(AllStates, [@V] >= CurrentValue) RETURN DIVIDE(SUMX(Above, [@V]), CALCULATE([Total Accidents], ALLSELECTED('Dim Location'[State])))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 671ff6c7-ef0f-4b2f-84ac-84da257d10ac
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		lineageTag: abfd5634-63da-4d49-9ff7-9517dc331832
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition 'Key Measures' = calculated
+		mode: import
+		source = ROW("Placeholder", 0)
+

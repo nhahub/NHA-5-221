@@ -1,0 +1,289 @@
+table 'Fact Accidents'
+	lineageTag: 49dae070-b685-4019-91f8-1c9059e3658f
+
+	column ID
+		dataType: string
+		lineageTag: f5c91e4f-b941-49bf-b5f5-433c0ce84536
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		dataType: string
+		lineageTag: b6310e75-aaa9-4c95-b633-e84c50b09273
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column Severity
+		dataType: int64
+		formatString: 0
+		lineageTag: d7183fe9-a94c-4b53-aa25-a53f808b4b97
+		summarizeBy: none
+		sourceColumn: Severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Start_Time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ac6698b7-ed71-4923-a9c4-758ee049bab0
+		summarizeBy: none
+		sourceColumn: Start_Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column End_Time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1cca2536-ea1d-4886-b23d-93fefbbed87f
+		summarizeBy: none
+		sourceColumn: End_Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column Start_Lat
+		dataType: double
+		lineageTag: 7dce2253-3b8f-4197-b31d-c51c95289b6e
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: Start_Lat
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Start_Lng
+		dataType: double
+		lineageTag: 5d9e6757-1fcb-4d19-982a-17a10bed9374
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: Start_Lng
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Distance(mi)
+		dataType: double
+		formatString: 0.0000
+		lineageTag: e1f15f8b-fe67-4a63-acfb-240dd4070208
+		summarizeBy: none
+		sourceColumn: Distance(mi)
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = User
+
+	column Weather_Timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 10b5369f-f256-4831-ac11-85ba36ba2b83
+		summarizeBy: none
+		sourceColumn: Weather_Timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column Temperature(F)
+		dataType: double
+		lineageTag: 93e6bcb6-a200-4869-af2a-b54bef544f8e
+		summarizeBy: none
+		sourceColumn: Temperature(F)
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Humidity(%)
+		dataType: double
+		lineageTag: 17e7f9a3-7115-4f2f-a72f-65a96aa2df0a
+		summarizeBy: none
+		sourceColumn: Humidity(%)
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Pressure(in)
+		dataType: double
+		lineageTag: 08b08821-6201-4a0c-9285-87f45a6daa83
+		summarizeBy: none
+		sourceColumn: Pressure(in)
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Visibility(mi)
+		dataType: double
+		lineageTag: 50262a29-2e2a-4047-97ee-e5ce80585674
+		summarizeBy: none
+		sourceColumn: Visibility(mi)
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Wind_Direction
+		dataType: string
+		lineageTag: 711c8929-4487-4427-8882-f7838f469e0b
+		summarizeBy: none
+		sourceColumn: Wind_Direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column Precipitation(in)
+		dataType: double
+		lineageTag: 9ed018dc-ad30-42c7-a036-8635b4366c5e
+		summarizeBy: none
+		sourceColumn: Precipitation(in)
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Weather_Condition
+		dataType: string
+		lineageTag: 57f82387-17c8-4ca8-a878-2933a3f20f9a
+		summarizeBy: none
+		sourceColumn: Weather_Condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Wind Speed (mph)'
+		dataType: double
+		lineageTag: ce947e6d-965c-48e5-bb02-c040fbbb9353
+		summarizeBy: none
+		sourceColumn: Wind Speed (mph)
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Location Key'
+		dataType: string
+		lineageTag: 310a98dd-6d99-49c6-821c-217581d6fb10
+		summarizeBy: none
+		sourceColumn: Location Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Road Key'
+		dataType: string
+		lineageTag: f681d91c-4cf3-4bc3-8c03-538580b9889d
+		summarizeBy: none
+		sourceColumn: Road Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Light Key'
+		dataType: string
+		lineageTag: 18e0298e-f45d-43cb-b3d7-100b9c48f354
+		summarizeBy: none
+		sourceColumn: Light Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 750ab6a6-9bd1-48a2-8d6c-25a5a5a653e2
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Duration (min)' = DATEDIFF('Fact Accidents'[Start_Time], 'Fact Accidents'[End_Time], MINUTE)
+		formatString: 0
+		lineageTag: 8c3e9bab-a7d1-467f-ad96-6314ff2e411d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Start Hour' = HOUR('Fact Accidents'[Start_Time])
+		formatString: 0
+		lineageTag: 081887d7-7514-4163-90ce-4ce5d25eecca
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Visibility Band' = VAR v = 'Fact Accidents'[Visibility(mi)] RETURN SWITCH(TRUE(), v < 1, "1. Under 1 mi", v < 2, "2. 1-2 mi", v < 3, "3. 2-3 mi", v < 5, "4. 3-5 mi", v < 7, "5. 5-7 mi", v < 9, "6. 7-9 mi", "7. 9+ mi")
+		lineageTag: edeb8e02-34db-4352-a005-4ad04f972483
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Duration Band' = VAR d = 'Fact Accidents'[Duration (min)] RETURN SWITCH(TRUE(), d < 30, "1. Under 30 min", d < 60, "2. 30-60 min", d < 90, "3. 60-90 min", d < 120, "4. 90-120 min", d < 360, "5. 2-6 hours", "6. Over 6 hours")
+		lineageTag: 097fd407-2039-44f7-b663-90189711f348
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Accidents' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\PC\Desktop\Final Project\US_Accidents_March23.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null]),
+				    #"Limited Rows" = if #"Row Limit" = 0 then Source else Table.FirstN(Source, #"Row Limit"),
+				    #"Removed Columns" = Table.RemoveColumns(#"Limited Rows",{"Country", "Description"}),
+				    #"Valid Wind Speeds" = Table.SelectRows(Table.SelectColumns(#"Removed Columns", {"State", "Wind_Speed(mph)"}), each [#"Wind_Speed(mph)"] <> null and [#"Wind_Speed(mph)"] <= 100),
+				    #"State Wind Median" = Table.Buffer(Table.Group(#"Valid Wind Speeds", {"State"}, {{"State Median Wind", each List.Median([#"Wind_Speed(mph)"]), type nullable number}})),
+				    #"Merged State Median" = Table.NestedJoin(#"Removed Columns", {"State"}, #"State Wind Median", {"State"}, "State Median", JoinKind.LeftOuter),
+				    #"Expanded State Median" = Table.ExpandTableColumn(#"Merged State Median", "State Median", {"State Median Wind"}, {"State Median Wind"}),
+				    #"Added Wind Speed" = Table.AddColumn(#"Expanded State Median", "Wind Speed (mph)", each if [#"Wind_Speed(mph)"] = null and Text.Upper(Text.From([Wind_Direction])) = "CALM" then 0 else if [#"Wind_Speed(mph)"] = null or [#"Wind_Speed(mph)"] > 100 then [State Median Wind] else [#"Wind_Speed(mph)"], type number),
+				    #"Removed Old Wind Columns" = Table.RemoveColumns(#"Added Wind Speed",{"Wind_Speed(mph)", "State Median Wind", "End_Lat", "End_Lng", "Wind_Chill(F)", "Turning_Loop", "Street"}),
+				    #"Precip By Weather" = Table.Buffer(Table.Group(Table.SelectRows(Table.SelectColumns(#"Removed Old Wind Columns", {"Weather_Condition", "Precipitation(in)"}), each [#"Precipitation(in)"] <> null), {"Weather_Condition"}, {{"Weather Precip Median", each List.Median([#"Precipitation(in)"]), type nullable number}})),
+				    #"Overall Precip Median" = List.Median(List.RemoveNulls(#"Removed Old Wind Columns"[#"Precipitation(in)"])),
+				    #"Merged Weather Median" = Table.NestedJoin(#"Removed Old Wind Columns", {"Weather_Condition"}, #"Precip By Weather", {"Weather_Condition"}, "Weather Median", JoinKind.LeftOuter),
+				    #"Expanded Weather Median" = Table.ExpandTableColumn(#"Merged Weather Median", "Weather Median", {"Weather Precip Median"}, {"Weather Precip Median"}),
+				    #"Filled Precipitation" = Table.ReplaceValue(#"Expanded Weather Median", each [#"Precipitation(in)"], each if [#"Precipitation(in)"] = null or [#"Precipitation(in)"] > 12 then (if [Weather Precip Median] = null then #"Overall Precip Median" else [Weather Precip Median]) else [#"Precipitation(in)"], Replacer.ReplaceValue, {"Precipitation(in)"}),
+				    #"State Weather Medians" = Table.Buffer(Table.Group(Table.SelectColumns(#"Removed Old Wind Columns", {"State", "Temperature(F)", "Humidity(%)", "Pressure(in)", "Visibility(mi)", "Distance(mi)"}), {"State"}, {{"Median Temperature", each List.Median(List.RemoveNulls([#"Temperature(F)"])), type nullable number}, {"Median Humidity", each List.Median(List.RemoveNulls([#"Humidity(%)"])), type nullable number}, {"Median Pressure", each List.Median(List.RemoveNulls([#"Pressure(in)"])), type nullable number}, {"Median Visibility", each List.Median(List.RemoveNulls([#"Visibility(mi)"])), type nullable number}, {"Median Distance", each List.Median(List.RemoveNulls([#"Distance(mi)"])), type nullable number}})),
+				    #"Merged State Weather" = Table.NestedJoin(#"Filled Precipitation", {"State"}, #"State Weather Medians", {"State"}, "State Weather", JoinKind.LeftOuter),
+				    #"Expanded State Weather" = Table.ExpandTableColumn(#"Merged State Weather", "State Weather", {"Median Temperature", "Median Humidity", "Median Pressure", "Median Visibility", "Median Distance"}, {"Median Temperature", "Median Humidity", "Median Pressure", "Median Visibility", "Median Distance"}),
+				    #"Filled Temperature" = Table.ReplaceValue(#"Expanded State Weather", each [#"Temperature(F)"], each if [#"Temperature(F)"] = null or [#"Temperature(F)"] < -70 or [#"Temperature(F)"] > 134 then [Median Temperature] else [#"Temperature(F)"], Replacer.ReplaceValue, {"Temperature(F)"}),
+				    #"Filled Humidity" = Table.ReplaceValue(#"Filled Temperature", each [#"Humidity(%)"], each if [#"Humidity(%)"] = null then [Median Humidity] else [#"Humidity(%)"], Replacer.ReplaceValue, {"Humidity(%)"}),
+				    #"Filled Pressure" = Table.ReplaceValue(#"Filled Humidity", each [#"Pressure(in)"], each if [#"Pressure(in)"] = null or [#"Pressure(in)"] < 25 or [#"Pressure(in)"] > 32 then [Median Pressure] else [#"Pressure(in)"], Replacer.ReplaceValue, {"Pressure(in)"}),
+				    #"Filled Visibility" = Table.ReplaceValue(#"Filled Pressure", each [#"Visibility(mi)"], each if [#"Visibility(mi)"] = null or [#"Visibility(mi)"] > 10 then [Median Visibility] else [#"Visibility(mi)"], Replacer.ReplaceValue, {"Visibility(mi)"}),
+				    #"Filled Distance" = Table.ReplaceValue(#"Filled Visibility", each [#"Distance(mi)"], each if [#"Distance(mi)"] = null or [#"Distance(mi)"] > 100 then [Median Distance] else [#"Distance(mi)"], Replacer.ReplaceValue, {"Distance(mi)"}),
+				    #"Removed Helper Columns" = Table.RemoveColumns(#"Filled Distance", {"Weather Precip Median", "Median Temperature", "Median Humidity", "Median Pressure", "Median Visibility", "Median Distance"}),
+				    #"Filled Light Unknown" = Table.ReplaceValue(#"Removed Helper Columns", null, "Unknown", Replacer.ReplaceValue, {"Sunrise_Sunset", "Civil_Twilight", "Nautical_Twilight", "Astronomical_Twilight"}),
+				    #"Filled Weather Timestamp" = Table.ReplaceValue(#"Filled Light Unknown", each [Weather_Timestamp], each if [Weather_Timestamp] = null then [Start_Time] else [Weather_Timestamp], Replacer.ReplaceValue, {"Weather_Timestamp"}),
+				    #"Timezone Counts" = Table.Group(Table.SelectRows(Table.SelectColumns(#"Filled Light Unknown", {"State", "Timezone"}), each [Timezone] <> null and [Timezone] <> ""), {"State", "Timezone"}, {{"Count", each Table.RowCount(_), Int64.Type}}),
+				    #"State Timezone Lookup" = Table.Buffer(Table.Group(#"Timezone Counts", {"State"}, {{"Common Timezone", each Table.Max(_, "Count")[Timezone], type text}})),
+				    #"Airport Counts" = Table.Group(Table.SelectRows(Table.SelectColumns(#"Filled Light Unknown", {"State", "City", "Airport_Code"}), each [Airport_Code] <> null and [Airport_Code] <> ""), {"State", "City", "Airport_Code"}, {{"Count", each Table.RowCount(_), Int64.Type}}),
+				    #"City Airport Lookup" = Table.Buffer(Table.Group(#"Airport Counts", {"State", "City"}, {{"Common Airport", each Table.Max(_, "Count")[Airport_Code], type text}})),
+				    #"Zipcode Counts" = Table.Group(Table.SelectRows(Table.SelectColumns(#"Filled Light Unknown", {"State", "City", "Zipcode"}), each [Zipcode] <> null and [Zipcode] <> ""), {"State", "City", "Zipcode"}, {{"Count", each Table.RowCount(_), Int64.Type}}),
+				    #"City Zipcode Lookup" = Table.Buffer(Table.Group(#"Zipcode Counts", {"State", "City"}, {{"Common Zipcode", each Table.Max(_, "Count")[Zipcode], type text}})),
+				    #"Merged Timezone Lookup" = Table.NestedJoin(#"Filled Weather Timestamp", {"State"}, #"State Timezone Lookup", {"State"}, "TZ", JoinKind.LeftOuter),
+				    #"Expanded Timezone Lookup" = Table.ExpandTableColumn(#"Merged Timezone Lookup", "TZ", {"Common Timezone"}, {"Common Timezone"}),
+				    #"Merged Airport Lookup" = Table.NestedJoin(#"Expanded Timezone Lookup", {"State", "City"}, #"City Airport Lookup", {"State", "City"}, "AP", JoinKind.LeftOuter),
+				    #"Expanded Airport Lookup" = Table.ExpandTableColumn(#"Merged Airport Lookup", "AP", {"Common Airport"}, {"Common Airport"}),
+				    #"Merged Zipcode Lookup" = Table.NestedJoin(#"Expanded Airport Lookup", {"State", "City"}, #"City Zipcode Lookup", {"State", "City"}, "ZP", JoinKind.LeftOuter),
+				    #"Expanded Zipcode Lookup" = Table.ExpandTableColumn(#"Merged Zipcode Lookup", "ZP", {"Common Zipcode"}, {"Common Zipcode"}),
+				    #"Filled Timezone" = Table.ReplaceValue(#"Expanded Zipcode Lookup", each [Timezone], each if [Timezone] = null or [Timezone] = "" then [Common Timezone] else [Timezone], Replacer.ReplaceValue, {"Timezone"}),
+				    #"Filled Airport Code" = Table.ReplaceValue(#"Filled Timezone", each [Airport_Code], each if [Airport_Code] = null or [Airport_Code] = "" then (if [Common Airport] = null then "Unknown" else [Common Airport]) else [Airport_Code], Replacer.ReplaceValue, {"Airport_Code"}),
+				    #"Filled Zipcode" = Table.ReplaceValue(#"Filled Airport Code", each [Zipcode], each if [Zipcode] = null or [Zipcode] = "" then (if [Common Zipcode] = null then "Unknown" else [Common Zipcode]) else [Zipcode], Replacer.ReplaceValue, {"Zipcode"}),
+				    #"Removed Lookup Columns" = Table.RemoveColumns(#"Filled Zipcode", {"Common Timezone", "Common Airport", "Common Zipcode"}),
+				    #"Standardized Wind Direction" = Table.TransformColumns(#"Removed Lookup Columns", {{"Wind_Direction", each if _ = null or _ = "" then null else if Text.Upper(_) = "CALM" then "Calm" else if Text.Upper(_) = "VAR" or Text.Upper(_) = "VARIABLE" then "Variable" else if _ = "West" then "W" else if _ = "East" then "E" else if _ = "North" then "N" else if _ = "South" then "S" else _, type text}}),
+				    #"Filled Text Unknown" = Table.ReplaceValue(#"Standardized Wind Direction", null, "Unknown", Replacer.ReplaceValue, {"Weather_Condition", "Wind_Direction", "City"}),
+				    #"Filled Empty Text Unknown" = Table.ReplaceValue(#"Filled Text Unknown", "", "Unknown", Replacer.ReplaceValue, {"Weather_Condition", "Wind_Direction", "City"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Filled Empty Text Unknown",{{"Temperature(F)", type number}, {"Humidity(%)", Int64.Type}, {"Pressure(in)", type number}, {"Visibility(mi)", type number}, {"Precipitation(in)", type number}, {"Weather_Timestamp", type datetime}, {"Zipcode", type text}, {"Timezone", type text}, {"Airport_Code", type text}}),
+				    #"Changed Text Types" = Table.TransformColumnTypes(#"Changed Type", {{"Zipcode", type text}, {"Timezone", type text}, {"Airport_Code", type text}}),
+				    #"Added Location Key" = Table.AddColumn(#"Changed Text Types", "Location Key", each Text.Combine({[State] ?? "", [County] ?? "", Text.Proper(Text.Trim([City] ?? "")), (if [Zipcode] <> null and Text.Contains([Zipcode], "-") then Text.BeforeDelimiter([Zipcode], "-") else [Zipcode] ?? ""), [Timezone] ?? "", [Airport_Code] ?? ""}, "|"), type text),
+				    #"Added Road Key" = Table.AddColumn(#"Added Location Key", "Road Key", each Text.Combine(List.Transform({[Amenity], [Bump], [Crossing], [Give_Way], [Junction], [No_Exit], [Railway], [Roundabout], [Station], [Stop], [Traffic_Calming], [Traffic_Signal]}, each if _ = true then "1" else "0")), type text),
+				    #"Removed Dimension Columns" = Table.RemoveColumns(#"Added Road Key", {"City", "County", "State", "Zipcode", "Timezone", "Airport_Code", "Amenity", "Bump", "Crossing", "Give_Way", "Junction", "No_Exit", "Railway", "Roundabout", "Station", "Stop", "Traffic_Calming", "Traffic_Signal"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Dimension Columns",{{"Humidity(%)", type number}}),
+				    #"Added Light Key" = Table.AddColumn(#"Changed Type1", "Light Key", each Text.Combine({[Sunrise_Sunset] ?? "", [Civil_Twilight] ?? "", [Nautical_Twilight] ?? "", [Astronomical_Twilight] ?? ""}, "|"), type text),
+				    #"Added Start Date" = Table.AddColumn(#"Added Light Key", "Start Date", each Date.From([Start_Time]), type date),
+				    #"Removed Light Columns" = Table.RemoveColumns(#"Added Start Date", {"Sunrise_Sunset", "Civil_Twilight", "Nautical_Twilight", "Astronomical_Twilight"})
+				in
+				    #"Removed Light Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

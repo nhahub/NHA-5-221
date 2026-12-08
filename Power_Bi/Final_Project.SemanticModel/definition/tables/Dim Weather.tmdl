@@ -1,0 +1,36 @@
+table 'Dim Weather'
+	lineageTag: 980e9335-dd3a-447e-8f0b-e4e1accbccff
+
+	column Weather_Condition
+		dataType: string
+		lineageTag: ece77e48-d3ce-404d-b2e8-a0949c7eb28e
+		summarizeBy: none
+		sourceColumn: Weather_Condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weather Group'
+		dataType: string
+		lineageTag: 0302114b-0fe8-4f60-9cd6-91e5b90100c8
+		summarizeBy: none
+		sourceColumn: Weather Group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Weather' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\PC\Desktop\Final Project\US_Accidents_March23.parquet")),
+				    #"Removed Other Columns" = Table.SelectColumns(Source, {"Weather_Condition"}),
+				    #"Filled Unknown" = Table.ReplaceValue(Table.ReplaceValue(#"Removed Other Columns", null, "Unknown", Replacer.ReplaceValue, {"Weather_Condition"}), "", "Unknown", Replacer.ReplaceValue, {"Weather_Condition"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Filled Unknown", {"Weather_Condition", Comparer.OrdinalIgnoreCase}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Duplicates", each [Weather_Condition] <> null and [Weather_Condition] <> ""),
+				    #"Added Weather Group" = Table.AddColumn(#"Filtered Rows", "Weather Group", each let w = Text.Lower([Weather_Condition]) in if w = "unknown" then "Unknown" else if Text.Contains(w, "thunder") or Text.Contains(w, "t-storm") then "Thunderstorm" else if Text.Contains(w, "snow") or Text.Contains(w, "sleet") or Text.Contains(w, "ice") or Text.Contains(w, "freezing") or Text.Contains(w, "hail") or Text.Contains(w, "wintry") then "Snow / Ice" else if Text.Contains(w, "rain") or Text.Contains(w, "drizzle") or Text.Contains(w, "shower") then "Rain" else if Text.Contains(w, "fog") or Text.Contains(w, "mist") or Text.Contains(w, "haze") or Text.Contains(w, "smoke") then "Fog / Haze" else if Text.Contains(w, "wind") or Text.Contains(w, "dust") or Text.Contains(w, "sand") or Text.Contains(w, "tornado") or Text.Contains(w, "funnel") or Text.Contains(w, "squall") then "Windy" else if Text.Contains(w, "cloud") or Text.Contains(w, "overcast") then "Cloudy" else if Text.Contains(w, "clear") or Text.Contains(w, "fair") then "Clear" else [Weather_Condition], type text)
+				in
+				    #"Added Weather Group"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

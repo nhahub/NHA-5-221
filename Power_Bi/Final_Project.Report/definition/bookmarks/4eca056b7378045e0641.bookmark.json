@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "What Makes It Severe - Filters Open",
+  "name": "4eca056b7378045e0641",
+  "options": {
+    "targetVisualNames": [
+      "b1e173224754b268e4f6",
+      "a24f664697b7e3624df8",
+      "e4bf8d293416cf9a5442",
+      "aba80f11b7e1789378bd",
+      "000d0d5f304f1bb00ec8",
+      "1a567cfbaa27fd44be1c",
+      "9611a0e1b91650de08b0",
+      "d1539d9ec0c4d5601756",
+      "cf79904f85e99ceedd16",
+      "35e900d1cc21045911d5",
+      "c787fa197ee33368a9e4",
+      "466231d408f1607045a5"
+    ]
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "c99099542ce1dd1924c2",
+    "sections": {
+      "c99099542ce1dd1924c2": {
+        "visualContainers": {
+          "c787fa197ee33368a9e4": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "466231d408f1607045a5": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "b1e173224754b268e4f6": {
+            "singleVisual": {}
+          },
+          "a24f664697b7e3624df8": {
+            "singleVisual": {}
+          },
+          "e4bf8d293416cf9a5442": {
+            "singleVisual": {}
+          },
+          "aba80f11b7e1789378bd": {
+            "singleVisual": {}
+          },
+          "000d0d5f304f1bb00ec8": {
+            "singleVisual": {}
+          },
+          "1a567cfbaa27fd44be1c": {
+            "singleVisual": {}
+          },
+          "9611a0e1b91650de08b0": {
+            "singleVisual": {}
+          },
+          "d1539d9ec0c4d5601756": {
+            "singleVisual": {}
+          },
+          "cf79904f85e99ceedd16": {
+            "singleVisual": {}
+          },
+          "35e900d1cc21045911d5": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,149 @@
+createOrReplace
+
+	table 'Metric Selector'
+
+		column Metric
+			dataType: string
+			isNameInferred
+			sourceColumn: [Metric]
+			sortByColumn: 'Metric Order'
+			summarizeBy: none
+
+		column 'Metric Order'
+			dataType: int64
+			isNameInferred
+			isHidden
+			sourceColumn: [Metric Order]
+			summarizeBy: none
+
+		partition 'Metric Selector' = calculated
+			mode: import
+			source = DATATABLE("Metric", STRING, "Metric Order", INTEGER, {{"Total Accidents", 1}, {"Severe Accidents %", 2}, {"Avg Duration (min)", 3}, {"Avg Severity", 4}})
+
+	table 'Key Measures'
+
+		measure 'Total Accidents' = COUNTROWS('Fact Accidents')
+			formatString: #,0
+			displayFolder: 1. Volume
+
+		measure 'Avg Daily Accidents' =
+				VAR FirstDay = CALCULATE(MIN('Fact Accidents'[Start Date]), REMOVEFILTERS())
+				VAR LastDay = CALCULATE(MAX('Fact Accidents'[Start Date]), REMOVEFILTERS())
+				VAR DaysInPeriod = COUNTROWS(FILTER(VALUES('Dim Date'[Date]), 'Dim Date'[Date] >= FirstDay && 'Dim Date'[Date] <= LastDay))
+				RETURN DIVIDE([Total Accidents], DaysInPeriod)
+			formatString: #,0
+			displayFolder: 1. Volume
+
+		measure 'YoY Change %' =
+				VAR LastDay = CALCULATE(MAX('Fact Accidents'[Start Date]), REMOVEFILTERS())
+				VAR CurrentDates = FILTER(VALUES('Dim Date'[Date]), 'Dim Date'[Date] <= LastDay)
+				VAR CurrentValue = CALCULATE([Total Accidents], CurrentDates)
+				VAR PreviousValue = CALCULATE(CALCULATE([Total Accidents], DATEADD('Dim Date'[Date], -1, YEAR)), CurrentDates)
+				RETURN IF(NOT ISBLANK(PreviousValue), DIVIDE(CurrentValue - PreviousValue, PreviousValue))
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 1. Volume
+
+		measure '% of Total Accidents' = DIVIDE([Total Accidents], CALCULATE([Total Accidents], ALLSELECTED()))
+			formatString: 0.0%
+			displayFolder: 1. Volume
+
+		measure '30-Day Moving Average' =
+				VAR LastVisibleDate = MAX('Dim Date'[Date])
+				RETURN DIVIDE(CALCULATE([Total Accidents], DATESINPERIOD('Dim Date'[Date], LastVisibleDate, -30, DAY)), 30)
+			formatString: #,0
+			displayFolder: 1. Volume
+
+		measure 'Severe Accidents' = CALCULATE([Total Accidents], KEEPFILTERS('Dim Severity'[Severity] = 4))
+			formatString: #,0
+			displayFolder: 2. Severity
+
+		measure 'Severe Accidents %' = DIVIDE([Severe Accidents], [Total Accidents])
+			formatString: 0.0%
+			displayFolder: 2. Severity
+
+		measure 'Avg Severity' = AVERAGE('Fact Accidents'[Severity])
+			formatString: 0.00
+			displayFolder: 2. Severity
+
+		measure 'Severe % vs Average' = [Severe Accidents %] - CALCULATE([Severe Accidents %], ALLSELECTED())
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 2. Severity
+
+		measure 'Avg Duration (min)' = MEDIAN('Fact Accidents'[Duration (min)])
+			formatString: #,0
+			displayFolder: 3. Road Impact
+
+		measure 'Avg Distance (mi)' = AVERAGE('Fact Accidents'[Distance(mi)])
+			formatString: 0.00
+			displayFolder: 3. Road Impact
+
+		measure 'Night Accidents %' = DIVIDE(CALCULATE([Total Accidents], KEEPFILTERS('Dim Light'[Sunrise_Sunset] = "Night")), [Total Accidents])
+			formatString: 0.0%
+			displayFolder: 4. Time
+
+		measure 'Weekend Accidents %' = DIVIDE(CALCULATE([Total Accidents], KEEPFILTERS('Dim Date'[Weekday Number] >= 6)), [Total Accidents])
+			formatString: 0.0%
+			displayFolder: 4. Time
+
+		measure 'Rush Hour Accidents %' = DIVIDE(CALCULATE([Total Accidents], KEEPFILTERS('Fact Accidents'[Start Hour] IN {7, 8, 16, 17, 18})), [Total Accidents])
+			formatString: 0.0%
+			displayFolder: 4. Time
+
+		measure 'Peak Hour' =
+				VAR TopHour = MAXX(TOPN(1, VALUES('Fact Accidents'[Start Hour]), [Total Accidents]), 'Fact Accidents'[Start Hour])
+				RETURN IF(NOT ISBLANK(TopHour), FORMAT(TIME(TopHour, 0, 0), "h AM/PM"))
+			displayFolder: 4. Time
+
+		measure 'Peak Month' = MAXX(TOPN(1, VALUES('Dim Date'[Month Name]), [Total Accidents]), 'Dim Date'[Month Name])
+			displayFolder: 4. Time
+
+		measure 'Bad Weather Accidents %' = DIVIDE(CALCULATE([Total Accidents], KEEPFILTERS('Dim Weather'[Weather Group] IN {"Rain", "Snow / Ice", "Fog / Haze", "Thunderstorm", "Windy"})), [Total Accidents])
+			formatString: 0.0%
+			displayFolder: 5. Weather
+
+		measure 'Low Visibility Accidents %' = DIVIDE(CALCULATE([Total Accidents], KEEPFILTERS('Fact Accidents'[Visibility(mi)] < 2)), [Total Accidents])
+			formatString: 0.0%
+			displayFolder: 5. Weather
+
+		measure 'Junction Accidents %' = DIVIDE(CALCULATE([Total Accidents], KEEPFILTERS('Dim Road Features'[Junction] = TRUE())), [Total Accidents])
+			formatString: 0.0%
+			displayFolder: 6. Road
+
+		measure 'Traffic Signal Accidents %' = DIVIDE(CALCULATE([Total Accidents], KEEPFILTERS('Dim Road Features'[Traffic_Signal] = TRUE())), [Total Accidents])
+			formatString: 0.0%
+			displayFolder: 6. Road
+
+		measure 'Top State' = MAXX(TOPN(1, VALUES('Dim Location'[State]), [Total Accidents]), 'Dim Location'[State])
+			displayFolder: 7. Location
+
+		measure 'Selected Metric' =
+				SWITCH(SELECTEDVALUE('Metric Selector'[Metric], "Total Accidents"),
+					"Total Accidents", [Total Accidents],
+					"Severe Accidents %", [Severe Accidents %],
+					"Avg Duration (min)", [Avg Duration (min)],
+					"Avg Severity", [Avg Severity])
+			displayFolder: 8. Report
+			formatStringDefinition =
+					SWITCH(SELECTEDVALUE('Metric Selector'[Metric], "Total Accidents"),
+						"Severe Accidents %", "0.0%",
+						"Avg Severity", "0.00",
+						"#,0")
+
+		measure 'Dynamic Title' =
+				VAR MetricName = SELECTEDVALUE('Metric Selector'[Metric], "Total Accidents")
+				VAR StateCount = COUNTROWS(VALUES('Dim Location'[State]))
+				VAR StateText = IF(NOT ISFILTERED('Dim Location'[State]), "All States", IF(StateCount <= 3, CONCATENATEX(VALUES('Dim Location'[State]), 'Dim Location'[State], ", "), StateCount & " States"))
+				VAR YearText = IF(NOT ISFILTERED('Dim Date'[Year]), "2016 – 2023", CONCATENATEX(VALUES('Dim Date'[Year]), 'Dim Date'[Year], ", ", 'Dim Date'[Year], ASC))
+				RETURN MetricName & "  |  " & StateText & "  |  " & YearText
+			displayFolder: 8. Report
+
+		column Placeholder
+			dataType: int64
+			isHidden
+			isNameInferred
+			sourceColumn: [Placeholder]
+			summarizeBy: none
+
+		partition 'Key Measures' = calculated
+			mode: import
+			source = ROW("Placeholder", 0)

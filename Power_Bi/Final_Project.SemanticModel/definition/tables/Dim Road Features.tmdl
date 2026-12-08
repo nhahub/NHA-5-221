@@ -1,0 +1,135 @@
+table 'Dim Road Features'
+	lineageTag: f986cc68-0e44-4eab-9895-6c74cbe7281e
+
+	column 'Road Key'
+		dataType: string
+		lineageTag: 055885c5-c0c1-430d-aa22-f3e7484f53a0
+		summarizeBy: none
+		sourceColumn: Road Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amenity
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 92d7a5f4-d494-43bd-be28-8bdac3613e70
+		summarizeBy: none
+		sourceColumn: Amenity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bump
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fc99e7bd-2db5-4ab5-ae46-b8711209bb52
+		summarizeBy: none
+		sourceColumn: Bump
+
+		annotation SummarizationSetBy = Automatic
+
+	column Crossing
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0798ffc6-6792-4852-973e-7b32de3a25b4
+		summarizeBy: none
+		sourceColumn: Crossing
+
+		annotation SummarizationSetBy = Automatic
+
+	column Give_Way
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6ae2b95c-e29f-4351-b71b-4197d2ae8116
+		summarizeBy: none
+		sourceColumn: Give_Way
+
+		annotation SummarizationSetBy = Automatic
+
+	column Junction
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 03e3bf53-85db-4e42-a4bc-f63fc6088f72
+		summarizeBy: none
+		sourceColumn: Junction
+
+		annotation SummarizationSetBy = Automatic
+
+	column No_Exit
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 444623eb-3912-4ded-97a9-994eeae1bff3
+		summarizeBy: none
+		sourceColumn: No_Exit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Railway
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5e468c05-383e-4ba0-aa9f-ba0ef9decbe9
+		summarizeBy: none
+		sourceColumn: Railway
+
+		annotation SummarizationSetBy = Automatic
+
+	column Roundabout
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 880eb4ed-11c9-4911-bf4c-ed7902036984
+		summarizeBy: none
+		sourceColumn: Roundabout
+
+		annotation SummarizationSetBy = Automatic
+
+	column Station
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d39a643a-b458-4cad-aa5f-7e89c6f8c32f
+		summarizeBy: none
+		sourceColumn: Station
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stop
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 47c6b9ec-c1c9-44dd-9ec2-b533e82cd037
+		summarizeBy: none
+		sourceColumn: Stop
+
+		annotation SummarizationSetBy = Automatic
+
+	column Traffic_Calming
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 850f08af-ba00-45dc-b8b2-53786613d999
+		summarizeBy: none
+		sourceColumn: Traffic_Calming
+
+		annotation SummarizationSetBy = Automatic
+
+	column Traffic_Signal
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 131fa84f-232f-4975-a7cc-8611cf730f2b
+		summarizeBy: none
+		sourceColumn: Traffic_Signal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Road Features' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\PC\Desktop\Final Project\US_Accidents_March23.parquet")),
+				    #"Removed Other Columns" = Table.SelectColumns(Source, {"Amenity", "Bump", "Crossing", "Give_Way", "Junction", "No_Exit", "Railway", "Roundabout", "Station", "Stop", "Traffic_Calming", "Traffic_Signal"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Added Road Key" = Table.AddColumn(#"Removed Duplicates", "Road Key", each Text.Combine(List.Transform({[Amenity], [Bump], [Crossing], [Give_Way], [Junction], [No_Exit], [Railway], [Roundabout], [Station], [Stop], [Traffic_Calming], [Traffic_Signal]}, each if _ = true then "1" else "0")), type text),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Road Key", {"Road Key", "Amenity", "Bump", "Crossing", "Give_Way", "Junction", "No_Exit", "Railway", "Roundabout", "Station", "Stop", "Traffic_Calming", "Traffic_Signal"})
+				in
+				    #"Reordered Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

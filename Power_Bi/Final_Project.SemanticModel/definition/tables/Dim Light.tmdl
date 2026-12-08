@@ -1,0 +1,60 @@
+table 'Dim Light'
+	lineageTag: 60650876-ccdf-46b6-8ec9-bbbabfb58b60
+
+	column Sunrise_Sunset
+		dataType: string
+		lineageTag: 71fe5766-9969-4188-aaff-eb1bccc58ed4
+		summarizeBy: none
+		sourceColumn: Sunrise_Sunset
+
+		annotation SummarizationSetBy = Automatic
+
+	column Civil_Twilight
+		dataType: string
+		lineageTag: d38528db-b78e-4604-b538-c938e7ed05a6
+		summarizeBy: none
+		sourceColumn: Civil_Twilight
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nautical_Twilight
+		dataType: string
+		lineageTag: e3ee7e22-d976-46ad-9b62-fef962e4f6bd
+		summarizeBy: none
+		sourceColumn: Nautical_Twilight
+
+		annotation SummarizationSetBy = Automatic
+
+	column Astronomical_Twilight
+		dataType: string
+		lineageTag: ec418b8f-2dfc-4148-a380-cc9bbdb22ff0
+		summarizeBy: none
+		sourceColumn: Astronomical_Twilight
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Light Key'
+		dataType: string
+		lineageTag: 59158ab3-c0e9-42c6-9bbf-24894e2d9fe7
+		summarizeBy: none
+		sourceColumn: Light Key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Light' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\PC\Desktop\Final Project\US_Accidents_March23.parquet")),
+				    #"Removed Other Columns" = Table.SelectColumns(Source, {"Sunrise_Sunset", "Civil_Twilight", "Nautical_Twilight", "Astronomical_Twilight"}),
+				    #"Filled Light Unknown" = Table.ReplaceValue(#"Removed Other Columns", null, "Unknown", Replacer.ReplaceValue, {"Sunrise_Sunset", "Civil_Twilight", "Nautical_Twilight", "Astronomical_Twilight"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Filled Light Unknown"),
+				    #"Added Light Key" = Table.AddColumn(#"Removed Duplicates", "Light Key", each Text.Combine({[Sunrise_Sunset] ?? "", [Civil_Twilight] ?? "", [Nautical_Twilight] ?? "", [Astronomical_Twilight] ?? ""}, "|"), type text),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Light Key", {"Light Key", "Sunrise_Sunset", "Civil_Twilight", "Nautical_Twilight", "Astronomical_Twilight"})
+				in
+				    #"Reordered Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

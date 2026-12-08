@@ -1,0 +1,26 @@
+table 'Dim Wind Direction'
+	lineageTag: af381de1-702a-4403-a854-d17ee60b7535
+
+	column Wind_Direction
+		dataType: string
+		lineageTag: 61cf31f0-82dc-47d4-9e84-6ada573b1901
+		summarizeBy: none
+		sourceColumn: Wind_Direction
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Wind Direction' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\PC\Desktop\Final Project\US_Accidents_March23.parquet")),
+				    #"Removed Other Columns" = Table.SelectColumns(Source, {"Wind_Direction"}),
+				    #"Standardized Wind Direction" = Table.TransformColumns(#"Removed Other Columns", {{"Wind_Direction", each if _ = null or _ = "" then "Unknown" else if Text.Upper(_) = "CALM" then "Calm" else if Text.Upper(_) = "VAR" or Text.Upper(_) = "VARIABLE" then "Variable" else if _ = "West" then "W" else if _ = "East" then "E" else if _ = "North" then "N" else if _ = "South" then "S" else _, type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Standardized Wind Direction", {"Wind_Direction", Comparer.OrdinalIgnoreCase})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

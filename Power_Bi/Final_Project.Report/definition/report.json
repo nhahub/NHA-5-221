@@ -1,0 +1,205 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU07",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "US_Accidents_Dark_Road5566346023650455.json",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU07",
+          "path": "BaseThemes/CY26SU07.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "US_Accidents_Dark_Road5566346023650455.json",
+          "path": "US_Accidents_Dark_Road5566346023650455.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "accident5832076212241228.jpeg",
+          "path": "accident5832076212241228.jpeg",
+          "type": "Image"
+        },
+        {
+          "name": "badge45410046547194855517.png",
+          "path": "badge45410046547194855517.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_alert_red.png",
+          "path": "ic_alert_red.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_bars_teal.png",
+          "path": "ic_bars_teal.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_calendar_teal.png",
+          "path": "ic_calendar_teal.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_car_amber.png",
+          "path": "ic_car_amber.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_clock_blue.png",
+          "path": "ic_clock_blue.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_close_slate.png",
+          "path": "ic_close_slate.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_donut_blue.png",
+          "path": "ic_donut_blue.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_filter_amber.png",
+          "path": "ic_filter_amber.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_gauge_amber.png",
+          "path": "ic_gauge_amber.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_grid_slate.png",
+          "path": "ic_grid_slate.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_hash_amber.png",
+          "path": "ic_hash_amber.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_hash_teal.png",
+          "path": "ic_hash_teal.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_moon_amber.png",
+          "path": "ic_moon_amber.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_pin_blue.png",
+          "path": "ic_pin_blue.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_rain_teal.png",
+          "path": "ic_rain_teal.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_road_amber.png",
+          "path": "ic_road_amber.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_trend_amber.png",
+          "path": "ic_trend_amber.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon013505266498608484.png",
+          "path": "icon013505266498608484.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon027157365398261468.png",
+          "path": "icon027157365398261468.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon039128997663482988.png",
+          "path": "icon039128997663482988.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon041568115411902952.png",
+          "path": "icon041568115411902952.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon056845859689943356.png",
+          "path": "icon056845859689943356.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true,
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  }
+}

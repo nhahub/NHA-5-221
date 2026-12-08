@@ -1,0 +1,12 @@
+EVALUATE
+UNION(
+    SELECTCOLUMNS(SUMMARIZECOLUMNS('Dim Date'[Day Type], "S", [Severe Accidents %], "N", [Total Accidents]),
+        "Grp", "1 DayType", "Item", [Day Type], "Severe", FORMAT([S], "0.00%"), "Share", FORMAT(DIVIDE([N], 7728394), "0.0%")),
+    SELECTCOLUMNS(SUMMARIZECOLUMNS('Dim Weather'[Weather Group], "S", [Severe Accidents %], "N", [Total Accidents]),
+        "Grp", "2 Weather", "Item", [Weather Group], "Severe", FORMAT([S], "0.00%"), "Share", FORMAT(DIVIDE([N], 7728394), "0.0%")),
+    SELECTCOLUMNS(SUMMARIZECOLUMNS('Fact Accidents'[Visibility Band], "S", [Severe Accidents %], "N", [Total Accidents]),
+        "Grp", "3 Visibility", "Item", [Visibility Band], "Severe", FORMAT([S], "0.00%"), "Share", FORMAT(DIVIDE([N], 7728394), "0.0%")),
+    SELECTCOLUMNS(SUMMARIZECOLUMNS('Fact Accidents'[Duration Band], "S", [Severe Accidents %], "N", [Total Accidents]),
+        "Grp", "4 Duration", "Item", [Duration Band], "Severe", FORMAT([S], "0.00%"), "Share", FORMAT(DIVIDE([N], 7728394), "0.0%"))
+)
+ORDER BY [Grp], [Item]

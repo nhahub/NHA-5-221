@@ -1,0 +1,23 @@
+table 'Metric Selector'
+	lineageTag: bade55ab-de60-49ff-9f0e-45b126733755
+
+	column Metric
+		dataType: string
+		lineageTag: c9d9c0bc-eb7b-48cd-9d97-5dbc6a07725a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metric]
+		sortByColumn: 'Metric Order'
+
+	column 'Metric Order'
+		dataType: int64
+		isHidden
+		lineageTag: a267811e-3ded-48a7-bfb3-83af13a21265
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metric Order]
+
+	partition 'Metric Selector' = calculated
+		mode: import
+		source = DATATABLE("Metric", STRING, "Metric Order", INTEGER, {{"Total Accidents", 1}, {"Severe Accidents %", 2}, {"Avg Duration (min)", 3}, {"Avg Severity", 4}})
+

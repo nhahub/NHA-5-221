@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Where the Burden Is - Filters Open",
+  "name": "23b18ebf64ec02deca6b",
+  "options": {
+    "targetVisualNames": [
+      "1d67c16055a7823c4151",
+      "7337abe23bbf9a283906",
+      "6677e8902e7dab843d22",
+      "39c20a852a3b20b3a545",
+      "c7054749f4b378266ffa",
+      "8079e8716e68dc5b5e30",
+      "134f599036276f9dc8fe",
+      "d5c126b49cb852ddd90a",
+      "04d80b6ae2b349fc7ff5",
+      "f9281a19a3fc0e175b96",
+      "f9b87dff9d022b198089",
+      "cdd14d45428ddb2bb846"
+    ]
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "6ac7b4c3c58892419dd5",
+    "sections": {
+      "6ac7b4c3c58892419dd5": {
+        "visualContainers": {
+          "f9b87dff9d022b198089": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "cdd14d45428ddb2bb846": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "1d67c16055a7823c4151": {
+            "singleVisual": {}
+          },
+          "7337abe23bbf9a283906": {
+            "singleVisual": {}
+          },
+          "6677e8902e7dab843d22": {
+            "singleVisual": {}
+          },
+          "39c20a852a3b20b3a545": {
+            "singleVisual": {}
+          },
+          "c7054749f4b378266ffa": {
+            "singleVisual": {}
+          },
+          "8079e8716e68dc5b5e30": {
+            "singleVisual": {}
+          },
+          "134f599036276f9dc8fe": {
+            "singleVisual": {}
+          },
+          "d5c126b49cb852ddd90a": {
+            "singleVisual": {}
+          },
+          "04d80b6ae2b349fc7ff5": {
+            "singleVisual": {}
+          },
+          "f9281a19a3fc0e175b96": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}

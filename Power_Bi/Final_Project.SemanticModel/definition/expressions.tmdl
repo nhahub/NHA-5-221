@@ -1,0 +1,8 @@
+/// 0 = all rows. Use 100000 while editing in Power Query.
+expression 'Row Limit' = 0 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: 596b72cd-06b6-4091-92ab-5b34c6e8765e
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Number
+
